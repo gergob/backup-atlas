@@ -32,7 +32,15 @@ const version = JSON.parse(inside('cat', '/app/server/package.json')).version
   }
   assert.deepEqual(notices.filter((n) => n.length < 300 || !/copyright/i.test(n)).map((n) => n.split('\n')[0]), [], 'licences without their text')
   assert.equal(inside('find', '/data', '-mindepth', '1'), '')
-  const config = JSON.parse(run('docker', 'image', 'inspect', image, ...(platform ? ['--platform', platform] : [])))[0].Config
+  // --platform needs Docker 28.1 or newer (GitHub's runners are older); without it there is only the one that was loaded.
+  const inspect = (...more) => JSON.parse(run('docker', 'image', 'inspect', image, ...more))[0].Config
+  let config
+  try {
+    config = inspect(...(platform ? ['--platform', platform] : []))
+  } catch (error) {
+    if (!platform || !/unknown flag: --platform/.test(error.stderr)) throw error
+    config = inspect()
+  }
   assert.deepEqual(config.Env.map((e) => e.split('=')[0]).sort(), ['DATA_DIR', 'NODE_ENV', 'NODE_VERSION', 'PATH', 'PORT', 'SQLITE_TMPDIR', 'WEB_DIR', 'YARN_VERSION'])
   assert.equal(config.User, 'node')
   assert.ok(config.Healthcheck, 'no health check')
@@ -45,9 +53,12 @@ const version = JSON.parse(inside('cat', '/app/server/package.json')).version
 // ---- The install guide's compose file, with this image.
 const guide = fs.readFileSync(path.join(import.meta.dirname, '../../site/install.html'), 'utf8')
 const file = guide.match(/<pre[^>]*aria-label="docker-compose.yml"[^>]*>([\s\S]*?)<\/pre>/)[1].replace(/<[^>]+>/g, '')
+// The image the guide names, such as ghcr.io/someone/backup-atlas:latest: this one takes its place.
+const named = file.match(/^ {4}image: (\S+\/backup-atlas:latest)$/m)?.[1]
+assert.ok(named, "the guide's compose file names no backup-atlas image")
 function use(which, { https = false } = {}) {
   const swap = {
-    '[YOUR REGISTRY]/backup-atlas:latest': `${which}\n    pull_policy: never${platform ? `\n    platform: ${platform}` : ''}`,
+    [named]: `${which}\n    pull_policy: never${platform ? `\n    platform: ${platform}` : ''}`,
     '"3000:3000"': `"127.0.0.1:${PORT}:3000"`,
     '[CHOOSE A PASSWORD]': USER.password.replaceAll('$', () => '$$'), // "$$" in the file, as the guide says
     '[A LONG RANDOM STRING]': 'made-up-secret-for-the-check',
