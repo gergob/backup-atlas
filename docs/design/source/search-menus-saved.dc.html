@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Smarter search: filter menus and saved searches</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F6F5F2}
+a{color:#0F766E}a:hover{color:#115E59}
+button{font:inherit;cursor:pointer;color:inherit}
+input{font:inherit}
+
+</style>
+</helmet>
+<div style="width: 1100px; height: 900px; overflow: hidden; display: flex; flex-direction: column; font-family: Inter, system-ui, sans-serif; color: #18181B; font-size: 14px; background: #F6F5F2">
+<div style="flex: 1; display: flex; gap: 40px; padding: 32px">
+    <div style="display: flex; flex-direction: column; gap: 16px">
+      <div style="font-size: 12px; font-weight: 600; letter-spacing: 0.06em; color: #6B6A72">FILTER MENUS</div>
+      <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; width: 560px">
+        <div style="width: 100%; box-sizing: border-box; background: #FFFFFF; border: 1px solid #E7E5E0; border-radius: 14px; box-shadow: 0 16px 40px rgba(24,24,27,0.10); padding: 14px; display: flex; flex-direction: column; gap: 8px">
+        <div style="font-weight: 600">Kind</div>
+        <button style="width: 100%; height: 34px; padding: 0 10px; border: 0; border-radius: 8px; background: #F6F5F2; display: flex; align-items: center; gap: 8px; font-size: 13px; text-align: left"><span style="color: #0F766E; display: flex"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg></span>Photos<span style="margin-left: auto; font-size: 12px; color: #6B6A72; font-variant-numeric: tabular-nums">5,912</span></button><button style="width: 100%; height: 34px; padding: 0 10px; border: 0; border-radius: 8px; background: transparent; display: flex; align-items: center; gap: 8px; font-size: 13px; text-align: left"><span style="width: 15px"></span>Videos<span style="margin-left: auto; font-size: 12px; color: #6B6A72; font-variant-numeric: tabular-nums">410</span></button><button style="width: 100%; height: 34px; padding: 0 10px; border: 0; border-radius: 8px; background: transparent; display: flex; align-items: center; gap: 8px; font-size: 13px; text-align: left"><span style="width: 15px"></span>Audio<span style="margin-left: auto; font-size: 12px; color: #6B6A72; font-variant-numeric: tabular-nums">2,890</span></button><button style="width: 100%; height: 34px; padding: 0 10px; border: 0; border-radius: 8px; background: transparent; display: flex; align-items: center; gap: 8px; font-size: 13px; text-align: left"><span style="width: 15px"></span>Documents<span style="margin-left: auto; font-size: 12px; color: #6B6A72; font-variant-numeric: tabular-nums">204</span></button><button style="width: 100%; height: 34px; padding: 0 10px; border: 0; border-radius: 8px; background: transparent; display: flex; align-items: center; gap: 8px; font-size: 13px; text-align: left"><span style="width: 15px"></span>Archives<span style="margin-left: auto; font-size: 12px; color: #6B6A72; font-variant-numeric: tabular-nums">61</span></button><button style="width: 100%; height: 34px; padding: 0 10px; border: 0; border-radius: 8px; background: transparent; display: flex; align-items: center; gap: 8px; font-size: 13px; text-align: left"><span style="width: 15px"></span>Folders<span style="margin-left: auto; font-size: 12px; color: #6B6A72; font-variant-numeric: tabular-nums">388</span></button>
+      </div>
+        <div style="width: 100%; box-sizing: border-box; background: #FFFFFF; border: 1px solid #E7E5E0; border-radius: 14px; box-shadow: 0 16px 40px rgba(24,24,27,0.10); padding: 14px; display: flex; flex-direction: column; gap: 8px">
+        <div style="font-weight: 600">Camera</div>
+        <input placeholder="Find a camera" style="height: 34px; padding: 0 10px; border: 1px solid #E7E5E0; border-radius: 8px; font-size: 13px"><button style="width: 100%; height: 34px; padding: 0 10px; border: 0; border-radius: 8px; background: #F6F5F2; display: flex; align-items: center; gap: 8px; font-size: 13px; text-align: left"><span style="color: #0F766E; display: flex"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg></span>iPhone 15 Pro<span style="margin-left: auto; font-size: 12px; color: #6B6A72; font-variant-numeric: tabular-nums">3,204</span></button><button style="width: 100%; height: 34px; padding: 0 10px; border: 0; border-radius: 8px; background: transparent; display: flex; align-items: center; gap: 8px; font-size: 13px; text-align: left"><span style="width: 15px"></span>Sony α6400<span style="margin-left: auto; font-size: 12px; color: #6B6A72; font-variant-numeric: tabular-nums">2,310</span></button><button style="width: 100%; height: 34px; padding: 0 10px; border: 0; border-radius: 8px; background: transparent; display: flex; align-items: center; gap: 8px; font-size: 13px; text-align: left"><span style="width: 15px"></span>iPhone 12 mini<span style="margin-left: auto; font-size: 12px; color: #6B6A72; font-variant-numeric: tabular-nums">388</span></button><button style="width: 100%; height: 34px; padding: 0 10px; border: 0; border-radius: 8px; background: transparent; display: flex; align-items: center; gap: 8px; font-size: 13px; text-align: left"><span style="width: 15px"></span>Canon EOS 600D<span style="margin-left: auto; font-size: 12px; color: #6B6A72; font-variant-numeric: tabular-nums">10</span></button>
+      </div>
+        <div style="width: 100%; box-sizing: border-box; background: #FFFFFF; border: 1px solid #E7E5E0; border-radius: 14px; box-shadow: 0 16px 40px rgba(24,24,27,0.10); padding: 14px; display: flex; flex-direction: column; gap: 8px">
+        <div style="font-weight: 600">Size</div>
+        <div style="display: flex; flex-wrap: wrap; gap: 6px"><button style="height: 30px; padding: 0 10px; border: 1px solid #E7E5E0; border-radius: 8px; background: #FFFFFF; font-size: 13px">Under 1 MB</button><button style="height: 30px; padding: 0 10px; border: 1px solid #E7E5E0; border-radius: 8px; background: #FFFFFF; font-size: 13px">1–100 MB</button><button style="height: 30px; padding: 0 10px; border: 1px solid #E7E5E0; border-radius: 8px; background: #FFFFFF; font-size: 13px">100 MB–1 GB</button><button style="height: 30px; padding: 0 10px; border: 1px solid #0F766E; border-radius: 8px; background: #E6F2F0; font-size: 13px">Over 1 GB</button></div>
+        <div style="display: flex; gap: 8px; align-items: center"><input value="1 GB" aria-label="At least" style="width: 80px; box-sizing: border-box; height: 34px; padding: 0 10px; border: 1px solid #E7E5E0; border-radius: 8px; font-size: 13px"><span style="color: #6B6A72">to</span><input placeholder="any" aria-label="At most" style="width: 80px; box-sizing: border-box; height: 34px; padding: 0 10px; border: 1px solid #E7E5E0; border-radius: 8px; font-size: 13px"></div>
+      </div>
+        <div style="width: 100%; box-sizing: border-box; background: #FFFFFF; border: 1px solid #E7E5E0; border-radius: 14px; box-shadow: 0 16px 40px rgba(24,24,27,0.10); padding: 14px; display: flex; flex-direction: column; gap: 8px">
+        <div style="font-weight: 600">Disc</div>
+        <button style="width: 100%; height: 34px; padding: 0 10px; border: 0; border-radius: 8px; background: transparent; display: flex; align-items: center; gap: 8px; font-size: 13px; text-align: left"><span style="width: 15px"></span>photo-archive-1<span style="margin-left: auto; font-size: 12px; color: #6B6A72; font-variant-numeric: tabular-nums">1,904 files</span></button><button style="width: 100%; height: 34px; padding: 0 10px; border: 0; border-radius: 8px; background: transparent; display: flex; align-items: center; gap: 8px; font-size: 13px; text-align: left"><span style="width: 15px"></span>photo-archive-2<span style="margin-left: auto; font-size: 12px; color: #6B6A72; font-variant-numeric: tabular-nums">3,511 files</span></button><button style="width: 100%; height: 34px; padding: 0 10px; border: 0; border-radius: 8px; background: transparent; display: flex; align-items: center; gap: 8px; font-size: 13px; text-align: left"><span style="width: 15px"></span>photo-archive-3<span style="margin-left: auto; font-size: 12px; color: #6B6A72; font-variant-numeric: tabular-nums">27 files</span></button><button style="width: 100%; height: 34px; padding: 0 10px; border: 0; border-radius: 8px; background: transparent; display: flex; align-items: center; gap: 8px; font-size: 13px; text-align: left"><span style="width: 15px"></span>music-flac-2024<span style="margin-left: auto; font-size: 12px; color: #6B6A72; font-variant-numeric: tabular-nums">2,970 files</span></button>
+      </div>
+      </div>
+      <div style="width: 560px; box-sizing: border-box; background: #FFFFFF; border: 1px solid #E7E5E0; border-radius: 14px; padding: 14px 16px; display: flex; flex-direction: column; gap: 8px">
+        <div style="font-weight: 600">Typing works too</div>
+        <div style="font-size: 13px; color: #6B6A72">Words like these become filter chips as you type:</div>
+        <div style="font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 12px; background: #F6F5F2; border-radius: 8px; padding: 8px 10px; line-height: 1.8">kind:video  size:&gt;1gb  taken:2024  camera:"sony"  disc:archive-2</div>
+      </div>
+    </div>
+    <div style="display: flex; flex-direction: column; gap: 16px">
+      <div style="font-size: 12px; font-weight: 600; letter-spacing: 0.06em; color: #6B6A72">SAVE A SEARCH</div>
+      <div style="width: 420px; box-sizing: border-box; background: #FFFFFF; border: 1px solid #E7E5E0; border-radius: 16px; box-shadow: 0 24px 60px rgba(24,24,27,0.18); padding: 22px; display: flex; flex-direction: column; gap: 14px">
+        <h2 style="margin: 0; font-size: 18px; font-weight: 700">Save search</h2>
+        <div style="display: flex; flex-direction: column; gap: 6px"><label for="sn" style="font-weight: 500; font-size: 13px">Name</label><input id="sn" value="Summer 2024 on the iPhone" style="height: 38px; padding: 0 12px; border: 1.5px solid #0F766E; box-shadow: 0 0 0 3px #DDF0EC; border-radius: 10px; outline: none"></div>
+        <div style="background: #F6F5F2; border-radius: 10px; padding: 10px 12px; font-size: 13px; display: flex; flex-direction: column; gap: 4px">
+          <div><span style="color: #6B6A72">Text</span> “summer”</div>
+          <div><span style="color: #6B6A72">Kind</span> Photos · <span style="color: #6B6A72">Camera</span> iPhone 15 Pro</div>
+          <div><span style="color: #6B6A72">Taken</span> Jun 1 – Aug 31, 2024</div>
+        </div>
+        <div style="font-size: 13px; color: #6B6A72">It shows up under Saved searches in the sidebar and runs again on new discs too.</div>
+        <div style="display: flex; justify-content: flex-end; gap: 8px"><button style="height: 36px; padding: 0 14px; border: 1px solid #E7E5E0; border-radius: 10px; background: #FFFFFF; color: #18181B; font-weight: 500; display: flex; align-items: center; gap: 8px; white-space: nowrap; height: 40px">Cancel</button><button style="height: 40px; padding: 0 16px; border: 0; border-radius: 10px; background: #0F766E; color: #FFFFFF; font-weight: 600; display: flex; align-items: center; gap: 8px; white-space: nowrap">Save</button></div>
+      </div>
+      <div style="font-size: 12px; font-weight: 600; letter-spacing: 0.06em; color: #6B6A72; margin-top: 8px">IN THE SIDEBAR</div>
+      <div style="width: 300px; box-sizing: border-box; background: #F6F5F2; border: 1px solid #E7E5E0; border-radius: 14px; padding: 12px; display: flex; flex-direction: column; gap: 2px">
+        <div style="padding: 0 8px 6px; font-size: 12px; font-weight: 600; letter-spacing: 0.06em; color: #6B6A72">SAVED SEARCHES</div>
+        <a href="#" style="display: flex; align-items: center; gap: 10px; height: 36px; padding: 0 12px; border-radius: 8px; text-decoration: none; background: #E6F2F0; color: #0F5F58; font-weight: 600"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21l-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path></svg><span style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis">Summer 2024 on the iPhone</span><span style="margin-left: auto; font-size: 12px; color: #0F5F58; font-variant-numeric: tabular-nums">128</span></a>
+        <a href="#" style="display: flex; align-items: center; gap: 10px; height: 36px; padding: 0 12px; border-radius: 8px; text-decoration: none; color: #18181B"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21l-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path></svg><span style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis">Videos over 1 GB</span><span style="margin-left: auto; font-size: 12px; color: #6B6A72; font-variant-numeric: tabular-nums">64</span></a>
+        <a href="#" style="display: flex; align-items: center; gap: 10px; height: 36px; padding: 0 12px; border-radius: 8px; text-decoration: none; color: #18181B"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21l-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path></svg><span style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis">Sony α6400 RAW files</span><span style="margin-left: auto; font-size: 12px; color: #6B6A72; font-variant-numeric: tabular-nums">2,310</span></a>
+        <a href="#" style="display: flex; align-items: center; gap: 10px; height: 36px; padding: 0 12px; border-radius: 8px; text-decoration: none; color: #18181B"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21l-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path></svg><span style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis">Tax PDFs</span><span style="margin-left: auto; font-size: 12px; color: #6B6A72; font-variant-numeric: tabular-nums">37</span></a>
+        <div style="font-size: 12px; color: #6B6A72; padding: 6px 8px 0">Right-click or ⋯ to rename or delete</div>
+      </div>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1100,"height":900}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {};
+  }
+}
+</script>
+</body>
+</html>

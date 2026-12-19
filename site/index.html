@@ -1,0 +1,356 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <!-- Keeps the privacy page true: the browser itself refuses anything from another site, but for our own visit counter. -->
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://stats.backup-atlas.com; connect-src 'self' https://stats.backup-atlas.com; base-uri 'none'; form-action 'none'" />
+    <title>Backup Atlas: search your backups and plan the next one</title>
+    <meta name="description" content="Scan your discs, drives and NAS folders once, then search them all from your browser, see which files have only one copy and plan the next backup." />
+    <meta name="theme-color" content="#FFFFFF" />
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png" />
+    <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+    <link rel="preload" href="fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="style.css" />
+    <script defer src="site.js"></script>
+    <script defer src="https://stats.backup-atlas.com/backup-atlas.js" data-website-id="a0780560-c1c9-4461-8b53-7a240bfe6100" data-domains="backup-atlas.com" data-do-not-track="true" data-before-send="cleanVisit"></script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to the content</a>
+    <header class="site-header">
+      <div class="wrap">
+        <a class="brand" href="index.html"><img src="favicon.svg" alt="" width="32" height="32" />Backup Atlas</a>
+        <nav aria-label="Main">
+          <a href="#features">Features</a>
+          <a href="#planning">Backup planning</a>
+          <a href="install.html" data-umami-event="install-guide" data-umami-event-where="menu">Install guide</a>
+          <a href="#safety">Data safety</a>
+          <a href="#faq">FAQ</a>
+          <a href="roadmap.html" data-umami-event="roadmap" data-umami-event-where="menu">Roadmap</a>
+        </nav>
+        <a class="button" href="#install" data-umami-event="install-docker" data-umami-event-where="header">Install<span>&nbsp;with Docker</span></a>
+      </div>
+    </header>
+
+    <main id="main">
+      <section id="top" class="hero wrap">
+        <p class="pill">Self-hosted with Docker · your catalog stays on your server</p>
+        <h1>Search your backups. <mark>Plan the next one.</mark></h1>
+        <p class="lead">Blu-rays, flash drives, external drives, NAS folders: scan each one once, then search them all without plugging them in. See which files have only one copy, and plan what goes on your next backup.</p>
+        <p class="actions">
+          <a class="button" href="#install" data-umami-event="install-docker" data-umami-event-where="hero">Install with Docker</a>
+          <a class="button plain" href="#safety">How it keeps your data safe</a>
+        </p>
+        <div class="screens">
+          <picture class="screen">
+            <!-- Hidden on a phone, which then has no big picture to load. -->
+            <source media="(width < 40rem)" srcset="img/phone-grid.webp" />
+            <img src="img/hero-desktop.webp" alt="A folder of photos from a disc that is not in the drive, shown as a grid of previews" width="2880" height="1680" />
+          </picture>
+          <div class="phone"><img src="img/phone-grid.webp" alt="The same folder of photo previews on a phone" width="780" height="1688" /></div>
+        </div>
+      </section>
+
+      <section id="how" class="wrap">
+        <p class="eyebrow">How it works</p>
+        <h2>Scan once. Search and plan from there.</h2>
+        <ol class="steps cards">
+            <li>
+              <span class="number">1</span>
+              <div>
+                <h3>Scan a disc, drive or share</h3>
+                <p>Insert a Blu-ray, plug in a drive or point at a NAS share. Your browser reads names, sizes, dates, photo details and music tags, down to the files inside ZIP archives. Then put it back on the shelf.</p>
+              </div>
+            </li>
+            <li>
+              <span class="number">2</span>
+              <div>
+                <h3>Search everything at once</h3>
+                <p>Type part of a name and filter by kind, date taken, camera or size. Results tell you exactly which disc or drive to fetch.</p>
+              </div>
+            </li>
+            <li>
+              <span class="number">3</span>
+              <div>
+                <h3>Plan the next backup</h3>
+                <p>See which files have only one copy or are not offsite yet, and let Backup Atlas suggest what goes on the next disc or flash drive.</p>
+              </div>
+            </li>
+        </ol>
+      </section>
+
+      <section id="features" class="wrap">
+        <p class="eyebrow">Features</p>
+        <h2>A map of your backups, not just a list of names.</h2>
+        <div class="features">
+          <article class="card">
+              <div class="shot">
+                <picture>
+                  <source media="(width < 40rem)" srcset="img/phone-copies.webp" width="780" height="1688" />
+                  <img src="img/feature-backup-copies.webp" alt="Backup copies: a video that is on a disc and on the NAS, with the folder it is in on each" width="1680" height="1052" loading="lazy" />
+                </picture>
+              </div>
+            <div class="text">
+              <h3>See what's backed up twice, and what isn't</h3>
+              <p>Files that live on two or more discs are listed together, so you know which ones have only a single copy left.</p>
+            </div>
+          </article>
+          <article class="card">
+              <div class="shot">
+                <picture>
+                  <source media="(width < 40rem)" srcset="img/phone-photo-search.webp" width="780" height="1688" />
+                  <img src="img/feature-photo-search.webp" alt="Photos taken with one camera in the summer of 2024, with a preview of each" width="1680" height="1052" loading="lazy" />
+                </picture>
+              </div>
+            <div class="text">
+              <h3>Find photos by date and camera</h3>
+              <p>Previews, the date taken and the camera are saved while you scan. Look for "summer 2024, iPhone" and browse the matches with every disc still in its case.</p>
+            </div>
+          </article>
+          <article class="card">
+              <div class="shot">
+                <picture>
+                  <source media="(width < 40rem)" srcset="img/phone-shelf.webp" width="780" height="1688" />
+                  <img src="img/feature-albums.webp" alt="A music disc shown as a shelf of albums with their covers" width="2200" height="1376" loading="lazy" />
+                </picture>
+              </div>
+            <div class="text">
+              <h3>Your music, as albums</h3>
+              <p>Album folders show as tracklists with covers, format and quality, read from the tags of MP3, FLAC, M4A, Ogg and WAV files.</p>
+            </div>
+          </article>
+        </div>
+        <ul class="more">
+          <li class="card">
+            <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" /><circle cx="12" cy="12" r="2.5" /></svg>
+            <h3>Inside ZIP files</h3>
+            <p>Archive contents are cataloged and searchable too.</p>
+          </li>
+          <li class="card">
+            <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" /><circle cx="12" cy="12" r="2.5" /></svg>
+            <h3>NAS folders</h3>
+            <p>Catalog shares and hard drives of many terabytes next to your discs.</p>
+          </li>
+          <li class="card">
+            <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" /><circle cx="12" cy="12" r="2.5" /></svg>
+            <h3>Rescan in place</h3>
+            <p>A share changed? See what is new before saving; notes and previews stay.</p>
+          </li>
+          <li class="card">
+            <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" /><circle cx="12" cy="12" r="2.5" /></svg>
+            <h3>Saved searches</h3>
+            <p>Keep the filters you use every week one click away.</p>
+          </li>
+          <li class="card">
+            <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" /><circle cx="12" cy="12" r="2.5" /></svg>
+            <h3>Capacity at a glance</h3>
+            <p>See how full each BD-R, BD-R DL or BD-XL disc is.</p>
+          </li>
+          <li class="card">
+            <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" /><circle cx="12" cy="12" r="2.5" /></svg>
+            <h3>Export and backup</h3>
+            <p>Back up the whole catalog or export it to CSV.</p>
+          </li>
+          <li class="card">
+            <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" /><circle cx="12" cy="12" r="2.5" /></svg>
+            <h3>On your phone</h3>
+            <p>Check which disc holds a file while you stand at the shelf.</p>
+          </li>
+          <li class="card">
+            <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" /><circle cx="12" cy="12" r="2.5" /></svg>
+            <h3>Light and dark</h3>
+            <p>Follows your system, or pick one.</p>
+          </li>
+        </ul>
+      </section>
+
+      <section id="planning" class="wrap">
+        <p class="eyebrow">Backup planning</p>
+        <h2>Plan your offsite copy, one disc or drive at a time.</h2>
+        <p class="intro">Backup Atlas already knows what is on your NAS and on every disc. So it can tell you what isn't offsite yet, and what to copy next, keeping each project's and each person's files together.</p>
+        <div class="planning">
+          <ol class="steps">
+            <li>
+              <span class="number">1</span>
+              <div>
+                <h3>Make a plan</h3>
+                <p>Pick the NAS share and your media. Rules group its folders into backup sets: one per project, one per person, the ebooks.</p>
+              </div>
+            </li>
+            <li>
+              <span class="number">2</span>
+              <div>
+                <h3>Compare media</h3>
+                <p>See how many discs the rest would take on BD-R 25, M-DISC 50, BD-XL 100 or 256 GB flash drives, before you buy any.</p>
+              </div>
+            </li>
+            <li>
+              <span class="number">3</span>
+              <div>
+                <h3>Fill the suggested disc or drive</h3>
+                <p>Each one lists its folders and files, with a CSV of the paths on your computer and a label to print. Copy them with the tool you already use: burn a Blu-ray or fill a flash drive.</p>
+              </div>
+            </li>
+            <li>
+              <span class="number">4</span>
+              <div>
+                <h3>Scan it, see what is safe</h3>
+                <p>Scan the new disc or drive and add it to the plan. Backup status shows what is offsite, what is copied but not offsite yet, and what is waiting.</p>
+              </div>
+            </li>
+          </ol>
+              <div class="shot">
+                <picture>
+                  <source media="(width < 40rem)" srcset="img/phone-plan.webp" width="780" height="1688" />
+                  <img src="img/feature-backup-plan.webp" alt="A backup plan: how much of a NAS folder is safe offsite, and the next suggested disc" width="2280" height="1600" loading="lazy" />
+                </picture>
+              </div>
+        </div>
+        <p class="callout">
+          <svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6l8-3z" /><path d="M9 12l2 2 4-4" /></svg>
+          <span><strong>Backup Atlas never copies, zips or burns your files.</strong> You make the copy with your own tool, and the plan follows what you really did.</span>
+        </p>
+      </section>
+
+      <section id="safety" class="wrap">
+        <div class="night">
+          <p class="eyebrow">Data safety</p>
+          <h2>Built for the 3-2-1 rule.</h2>
+          <p class="intro">Three copies of your data, on two kinds of media, one of them offsite. Backup Atlas shows where every copy lives and which files are still missing one, without ever touching the files themselves.</p>
+          <ul>
+            <li>
+              <h3>Read-only, always</h3>
+              <p>The scan only reads names, sizes and small slices for photo and music details. Nothing on a disc or drive is ever changed, and Backup Atlas never copies or writes your files.</p>
+            </li>
+            <li>
+              <h3>Count every copy</h3>
+              <p>Backup copies lists the files on two or more discs or drives, so the ones with a single copy stand out.</p>
+            </li>
+            <li>
+              <h3>Know what is offsite</h3>
+              <p>Backup status shows, set by set, what is safe offsite, what is copied but still here, and what is not backed up yet.</p>
+            </li>
+            <li>
+              <h3>Any media you like</h3>
+              <p>Blu-ray, M-DISC, flash drives, external drives or a NAS share: mix them to get your two kinds of media.</p>
+            </li>
+            <li>
+              <h3>Stays on your network</h3>
+              <p>No account, no cloud, no tracking. The catalog is one SQLite file on your server, behind your own login.</p>
+            </li>
+            <li>
+              <h3>Back up the map too</h3>
+              <p>Save the whole catalog to one file, restore it on another machine, or export it to CSV.</p>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="install" class="wrap">
+        <div class="install">
+          <div>
+            <p class="eyebrow">Install</p>
+            <h2>Up and running with Docker.</h2>
+            <p class="intro">One container, one SQLite file. Runs on a home server, a NAS with Docker support or a spare PC.</p>
+            <p class="note">Back up your <code>./data</code> folder before each update. The database is upgraded automatically when a new version starts.</p>
+            <ol class="steps small">
+              <li><span class="number">1</span><p>Save the compose file on your server and set a username, password and session secret.</p></li>
+              <li><span class="number">2</span><p>Create the <code>data</code> folder next to it, then start it with <code>docker compose up -d</code>. The catalog lives in <code>./data</code>, so back up that folder.</p></li>
+              <li><span class="number">3</span><p>Open it in your browser and add your first disc or NAS folder.</p></li>
+            </ol>
+          </div>
+          <div class="compose">
+            <pre class="code" tabindex="0" aria-label="docker-compose.yml"><code><i># docker-compose.yml</i>
+services:
+  backup-atlas:
+    image: ghcr.io/gergob/backup-atlas:latest
+    restart: unless-stopped
+    user: "1000:1000"  <i># yours: id -u, id -g</i>
+    ports: ["3000:3000"]
+    environment:
+      APP_USERNAME: you
+      APP_PASSWORD: [CHOOSE A PASSWORD]
+      SESSION_SECRET: [A LONG RANDOM STRING]
+    volumes: ["./data:/data"]
+    read_only: true
+    tmpfs: [/tmp]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+
+<b>$ mkdir -p data</b>
+<b>$ docker compose up -d</b>
+<i># then open http://your-server:3000</i></code></pre>
+          </div>
+          <p class="guide"><a href="install.html" data-umami-event="install-guide" data-umami-event-where="install">Read the full install guide <span aria-hidden="true">→</span></a></p>
+        </div>
+      </section>
+
+      <section id="built" class="wrap">
+        <p class="eyebrow">How it's built</p>
+        <h2>Written by AI coding agents, owned by one person.</h2>
+        <p class="intro">Most of Backup Atlas's code, tests and documentation were written by AI coding agents (Claude Code). One person owns the project: they decide what gets built and how it should work, review every change before it goes in, and decide when a version is released.</p>
+        <ul class="built">
+          <li class="card">
+            <h3>Designs come first</h3>
+            <p>A feature starts as a written design in the repository: what it does, how it looks and what it says. The agents build from that, and the design changes first when the plan does.</p>
+          </li>
+          <li class="card">
+            <h3>Every change is reviewed</h3>
+            <p>Agents work on their own branches and open pull requests. The owner reads each one, asks for fixes and merges it. Nothing reaches the main branch on its own.</p>
+          </li>
+          <li class="card">
+            <h3>Open to check</h3>
+            <p>The code is open source under the MIT licence, with tests for the server, the app and this website. Commits and pull requests made with an agent say so.</p>
+          </li>
+        </ul>
+      </section>
+
+      <section id="faq" class="wrap">
+        <h2>Questions</h2>
+        <details data-question="ready">
+          <summary>Is Backup Atlas ready to use?</summary>
+          <p>Yes. Scanning, search, previews, backup copies, backup planning, backup status and catalog backups all work today, on desktop and phone, and new versions keep coming. Back up your catalog before each update.</p>
+        </details>
+        <details data-question="copy-files">
+          <summary>Does Backup Atlas copy my files?</summary>
+          <p>No. It catalogs them and plans your backups: it reads names, sizes and small slices for details, and keeps only that catalog plus small previews. You make the copies with the tool you already use, and it keeps track of what is where.</p>
+        </details>
+        <details data-question="requirements">
+          <summary>What do I need to run it?</summary>
+          <p>Any machine that runs Docker: a home server, a NAS with Docker support or a spare PC. The catalog is one SQLite file you can back up.</p>
+        </details>
+        <details data-question="big-nas">
+          <summary>Can it handle a big NAS share?</summary>
+          <p>Yes. A scan is sent to your server in parts, so a share of tens of terabytes fits. When the share changes, rescan it in place instead of adding it again.</p>
+        </details>
+        <details data-question="blu-ray-only">
+          <summary>Do I have to use Blu-rays?</summary>
+          <p>No. Anything your computer mounts as a folder can be scanned: DVDs, CDs, USB and external drives, NAS shares. A backup plan can aim at BD-R, M-DISC, BD-XL or flash drives, and discs get a capacity bar.</p>
+        </details>
+        <details data-question="export">
+          <summary>Can I get my catalog out again?</summary>
+          <p>Yes. Back up the whole catalog to one file and restore it, or export every file to CSV.</p>
+        </details>
+        <details data-question="ai-built">
+          <summary>Was Backup Atlas written by AI?</summary>
+          <p>Mostly, yes: AI coding agents (Claude Code) wrote most of the code, tests and documentation. Its owner sets the direction, writes down what each feature should do, and reviews and merges every change. That doesn't make it flawless, so the usual advice holds: back up your catalog before each update. Whoever wrote it, the scan only reads your discs and drives, and the code is open for anyone to check. More in <a href="#built">How it's built</a>.</p>
+        </details>
+        <p class="ask">Still wondering? See the <a href="install.html" data-umami-event="install-guide" data-umami-event-where="faq">install guide</a> and the <a href="roadmap.html" data-umami-event="roadmap" data-umami-event-where="faq">roadmap</a>, or ask on <a href="https://github.com/gergob/backup-atlas/issues" data-umami-event="github" data-umami-event-where="faq">GitHub</a>.</p>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap">
+        <p><img src="favicon.svg" alt="" width="24" height="24" /><strong>Backup Atlas</strong> · a map of your backups</p>
+        <nav aria-label="Footer">
+          <a href="install.html" data-umami-event="install-guide" data-umami-event-where="footer">Install guide</a>
+          <a href="roadmap.html" data-umami-event="roadmap" data-umami-event-where="footer">Roadmap</a>
+          <a href="privacy.html">Privacy</a>
+          <a href="#built">Built with AI coding agents</a>
+          <a href="https://github.com/gergob/backup-atlas" data-umami-event="github" data-umami-event-where="footer">Source code</a>
+        </nav>
+      </div>
+    </footer>
+  </body>
+</html>

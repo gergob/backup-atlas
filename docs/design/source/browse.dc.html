@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Browse a disc</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F6F5F2}
+a{color:#0F766E}a:hover{color:#115E59}
+button{font:inherit;cursor:pointer}
+.row:hover{background:#F6F5F2}
+</style>
+</helmet>
+<div style="min-height: 900px; display: flex; flex-direction: column; font-family: Inter, system-ui, sans-serif; color: #18181B; font-size: 14px; background: #F6F5F2">
+
+  <header style="height: 60px; display: flex; align-items: center; gap: 16px; padding: 0 20px; background: #FFFFFF; border-bottom: 1px solid #E7E5E0; flex-wrap: wrap">
+    <div style="display: flex; align-items: center; gap: 10px; width: 264px">
+      <svg width="30" height="30" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="15" fill="#0F766E"></rect><path d="M32 20C26 16 18 15 10 16V47C18 46 26 47 32 51Z" fill="#FFFFFF"></path><path d="M32 20C38 16 46 15 54 16V47C46 46 38 47 32 51Z" fill="#FFFFFF" fill-opacity="0.85"></path><path d="M32 20V51" stroke="#0F766E" stroke-width="1.4" stroke-opacity="0.5"></path><circle cx="21" cy="32" r="7.5" fill="none" stroke="#0F766E" stroke-width="1.6"></circle><circle cx="21" cy="32" r="2" fill="#0F766E"></circle><circle cx="43" cy="32" r="8" fill="#FDE68A" stroke="#D9A400" stroke-width="1.2"></circle><circle cx="43" cy="32" r="4.5" fill="none" stroke="#D9A400" stroke-width="1.2"></circle><circle cx="43" cy="32" r="2" fill="#0F766E"></circle></svg>
+      <span style="font-weight: 700; font-size: 16px; letter-spacing: -0.01em">Backup Atlas</span>
+    </div>
+    <label style="flex: 1 1 360px; max-width: 640px; height: 40px; display: flex; align-items: center; gap: 10px; padding: 0 12px; background: #F6F5F2; border: 1px solid #E7E5E0; border-radius: 10px; color: #6B6A72">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>
+      <input aria-label="Search all discs" placeholder="Search 8,412 files on 4 discs" style="flex: 1; border: 0; background: transparent; outline: none; font: inherit; color: #18181B">
+      <kbd style="font-family: 'JetBrains Mono', monospace; font-size: 11px; padding: 2px 6px; border: 1px solid #DAD8D2; border-radius: 6px; background: #FFFFFF; color: #52515A">/</kbd>
+    </label>
+    <div style="margin-left: auto; display: flex; align-items: center; gap: 8px">
+      <button style="height: 40px; padding: 0 16px; border: 0; border-radius: 10px; background: #0F766E; color: #FFFFFF; font-weight: 600; display: flex; align-items: center; gap: 8px">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>Add disc
+      </button>
+      <button aria-label="Sign out" style="width: 40px; height: 40px; border: 1px solid #E7E5E0; border-radius: 10px; background: #FFFFFF; color: #52515A; display: flex; align-items: center; justify-content: center">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4M10 17l5-5-5-5M15 12H3"></path></svg>
+      </button>
+    </div>
+  </header>
+
+  <div style="flex: 1; display: flex; flex-wrap: wrap; min-height: 0">
+    <aside style="flex: 1 1 284px; max-width: 320px; padding: 16px 12px; display: flex; flex-direction: column; gap: 6px; border-right: 1px solid #E7E5E0">
+      <div style="display: flex; align-items: baseline; justify-content: space-between; padding: 0 8px 8px">
+        <span style="font-size: 12px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #52515A">Library</span>
+        <span style="font-size: 12px; color: #6B6A72">4 discs · 151 GB</span>
+      </div>
+      <sc-for list="{{discs}}" as="d" hint-placeholder-count="4">
+        <div style="border-radius: 12px; padding: 10px 10px 12px; background: {{d.bg}}; border: 1px solid {{d.ring}}; box-shadow: {{d.shadow}}">
+          <div style="display: flex; gap: 10px; align-items: center">
+            <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="16" fill="{{d.tint}}"></circle><circle cx="17" cy="17" r="11" fill="none" stroke="{{d.hue}}" stroke-opacity="0.35" stroke-width="1"></circle><circle cx="17" cy="17" r="4" fill="#FFFFFF" stroke="{{d.hue}}" stroke-width="1.5"></circle></svg>
+            <div style="flex: 1; min-width: 0">
+              <div style="font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{d.name}}</div>
+              <div style="font-size: 12px; color: #6B6A72">{{d.meta}}</div>
+            </div>
+          </div>
+          <div style="margin: 10px 0 0 44px; height: 4px; border-radius: 4px; background: #E7E5E0; overflow: hidden"><div style="height: 4px; width: {{d.fill}}; background: {{d.hue}}"></div></div>
+          <div style="margin: 4px 0 0 44px; font-size: 11px; color: #6B6A72">{{d.cap}}</div>
+          <sc-if value="{{d.active}}" hint-placeholder-val="{{ false }}">
+            <div style="margin: 10px 0 0 34px; display: flex; flex-direction: column; gap: 2px">
+              <div style="display: flex; align-items: center; gap: 8px; padding: 6px 8px; border-radius: 8px; background: #E6F2F0; color: #0F5F58; font-weight: 600">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="#F2C94C" stroke="#C99A1E" stroke-width="1.5" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path></svg>projects
+              </div>
+              <div style="display: flex; align-items: center; gap: 8px; padding: 6px 8px 6px 30px; border-radius: 8px; color: #3F3E45">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="#F2C94C" stroke="#C99A1E" stroke-width="1.5" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path></svg>lightroom-exports
+              </div>
+            </div>
+          </sc-if>
+        </div>
+      </sc-for>
+    </aside>
+
+    <main style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column; padding: 20px 24px 0; gap: 16px">
+      <nav aria-label="Folder path" style="display: flex; align-items: center; gap: 6px; font-size: 13px; color: #6B6A72">
+        <a href="#" style="color: #6B6A72; text-decoration: none">Library</a><span>/</span>
+        <a href="#" style="color: #6B6A72; text-decoration: none">photo-archive-3</a><span>/</span>
+        <span style="color: #18181B; font-weight: 500">projects</span>
+      </nav>
+      <div style="display: flex; align-items: flex-end; gap: 16px; flex-wrap: wrap">
+        <div style="flex: 1; min-width: 240px">
+          <h1 style="margin: 0; font-size: 26px; font-weight: 700; letter-spacing: -0.02em">projects</h1>
+          <p style="margin: 6px 0 0; color: #6B6A72">on <strong style="color: #18181B; font-weight: 600">photo-archive-3</strong> · BD-R DL 50 GB · scanned Dec 3, 2026 · 6 items, 43.6 GB</p>
+        </div>
+        <div style="display: flex; gap: 4px; padding: 3px; background: #ECEAE5; border-radius: 10px">
+          <button style="height: 32px; padding: 0 12px; border: 0; border-radius: 8px; background: #FFFFFF; box-shadow: 0 1px 2px rgba(0,0,0,0.08); font-weight: 500">List</button>
+          <button style="height: 32px; padding: 0 12px; border: 0; border-radius: 8px; background: transparent; color: #52515A">Sizes</button>
+        </div>
+        <button style="height: 36px; padding: 0 14px; border: 1px solid #DAD8D2; border-radius: 10px; background: #FFFFFF; font-weight: 500">Edit disc</button>
+      </div>
+
+      <div style="flex: 1; background: #FFFFFF; border: 1px solid #E7E5E0; border-radius: 14px; overflow-x: auto">
+        <table style="width: 100%; border-collapse: collapse; min-width: 640px">
+          <thead>
+            <tr style="font-size: 12px; color: #6B6A72; text-align: left">
+              <th style="padding: 12px 16px; font-weight: 500; border-bottom: 1px solid #EFEDE8">Name ↑</th>
+              <th style="padding: 12px 16px; font-weight: 500; border-bottom: 1px solid #EFEDE8; width: 130px">Kind</th>
+              <th style="padding: 12px 16px; font-weight: 500; border-bottom: 1px solid #EFEDE8; width: 200px; text-align: right">Size</th>
+              <th style="padding: 12px 16px; font-weight: 500; border-bottom: 1px solid #EFEDE8; width: 180px">Modified</th>
+            </tr>
+          </thead>
+          <tbody>
+            <sc-for list="{{rows}}" as="r" hint-placeholder-count="6">
+              <tr class="row" style="background: {{r.bg}}">
+                <td style="padding: 9px 16px; border-bottom: 1px solid #F3F1EC">
+                  <div style="display: flex; align-items: center; gap: 12px">
+                    <span style="width: 30px; height: 30px; border-radius: 8px; background: {{r.tint}}; color: {{r.ink}}; display: flex; align-items: center; justify-content: center; font-size: 10px; font-weight: 700; font-family: 'JetBrains Mono', monospace">{{r.badge}}</span>
+                    <span style="font-weight: 500">{{r.name}}</span>
+                  </div>
+                </td>
+                <td style="padding: 9px 16px; border-bottom: 1px solid #F3F1EC; color: #6B6A72">{{r.kind}}</td>
+                <td style="padding: 9px 16px; border-bottom: 1px solid #F3F1EC">
+                  <div style="display: flex; align-items: center; justify-content: flex-end; gap: 10px">
+                    <div style="width: 72px; height: 4px; border-radius: 4px; background: #F0EEE9"><div style="height: 4px; border-radius: 4px; width: {{r.bar}}; background: #8BC6BE"></div></div>
+                    <span style="width: 56px; text-align: right; font-variant-numeric: tabular-nums">{{r.size}}</span>
+                  </div>
+                </td>
+                <td style="padding: 9px 16px; border-bottom: 1px solid #F3F1EC; color: #6B6A72; font-variant-numeric: tabular-nums">{{r.date}}</td>
+              </tr>
+            </sc-for>
+          </tbody>
+        </table>
+      </div>
+
+      <footer style="height: 40px; display: flex; align-items: center; gap: 16px; font-size: 12px; color: #6B6A72">
+        <span style="padding: 3px 8px; border-radius: 6px; background: #E6F2F0; color: #0F5F58; font-weight: 600">1 selected · 22 GB</span>
+        <span>6 items · 43.6 GB</span>
+        <span style="margin-left: auto; font-family: 'JetBrains Mono', monospace">/projects/phone-photos5-1.zip</span>
+      </footer>
+    </main>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const disc = (name, meta, fill, cap, hue, tint, active) => ({
+      name, meta, fill, cap, hue, tint, active,
+      bg: active ? '#FFFFFF' : 'transparent',
+      ring: active ? '#DAD8D2' : 'transparent',
+      shadow: active ? '0 1px 3px rgba(24,24,27,0.06)' : 'none',
+    });
+    const zip = { kind: 'ZIP archive', badge: 'ZIP', tint: '#FDF1DC', ink: '#8A4B08' };
+    const row = (name, size, bar, date, t, sel) => ({ name, size, bar, date, ...t, bg: sel ? '#E6F2F0' : 'transparent' });
+    return {
+      discs: [
+        disc('photo-archive-1', '1,904 files · 23.1 GB', '92%', '92% of BD-R 25 GB', '#7C5CC4', '#EEE9F9', false),
+        disc('photo-archive-2', '3,511 files · 46.8 GB', '94%', '94% of BD-R DL 50 GB', '#C2410C', '#FCEBDF', false),
+        disc('photo-archive-3', '27 files · 44 GB', '88%', '88% of BD-R DL 50 GB', '#0F766E', '#DDF0EC', true),
+        disc('music-flac-2024', '2,970 files · 37.4 GB', '75%', '75% of BD-R DL 50 GB', '#1D4ED8', '#E2EAFB', false),
+      ],
+      rows: [
+        row('lightroom-exports', '3.8 GB', '17%', 'Dec 3, 2026, 6:40 PM', { kind: 'Folder', badge: '', tint: '#FCF3D4', ink: '#8A6A08' }),
+        row('garden-2023.zip', '2.8 GB', '13%', 'Dec 3, 2026, 7:22 PM', zip),
+        row('phone-photos5-1.zip', '22 GB', '100%', 'Dec 3, 2026, 7:01 PM', zip, true),
+        row('phone-photos5.zip', '2.3 GB', '10%', 'Dec 3, 2026, 6:52 PM', zip),
+        row('phone-photos6.zip', '7.3 GB', '33%', 'Dec 3, 2026, 6:57 PM', zip),
+        row('phone-photos7.zip', '5.4 GB', '25%', 'Dec 3, 2026, 7:01 PM', zip),
+      ],
+    };
+  }
+}
+</script>
+</body>
+</html>

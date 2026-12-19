@@ -1,0 +1,14 @@
+{
+  "name": "Backup Atlas",
+  "short_name": "Backup Atlas",
+  "description": "Find any file on your backup discs and NAS folders without plugging them in.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#F6F5F2",
+  "theme_color": "#0F766E",
+  "icons": [
+    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

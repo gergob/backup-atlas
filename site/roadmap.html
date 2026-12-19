@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <!-- Keeps the privacy page true: the browser itself refuses anything from another site, but for our own visit counter. -->
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://stats.backup-atlas.com; connect-src 'self' https://stats.backup-atlas.com; base-uri 'none'; form-action 'none'" />
+    <title>Roadmap · Backup Atlas</title>
+    <meta name="description" content="What Backup Atlas can do today, and what is coming next." />
+    <meta name="theme-color" content="#FFFFFF" />
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png" />
+    <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+    <link rel="preload" href="fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="style.css" />
+    <script defer src="site.js"></script>
+    <script defer src="https://stats.backup-atlas.com/backup-atlas.js" data-website-id="a0780560-c1c9-4461-8b53-7a240bfe6100" data-domains="backup-atlas.com" data-do-not-track="true" data-before-send="cleanVisit"></script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to the content</a>
+    <header class="site-header">
+      <div class="wrap">
+        <a class="brand" href="index.html"><img src="favicon.svg" alt="" width="32" height="32" />Backup Atlas</a>
+        <nav aria-label="Main">
+          <a href="index.html#features">Features</a>
+          <a href="index.html#planning">Backup planning</a>
+          <a href="install.html" data-umami-event="install-guide" data-umami-event-where="menu">Install guide</a>
+          <a href="index.html#safety">Data safety</a>
+          <a href="index.html#faq">FAQ</a>
+          <a href="roadmap.html" aria-current="page" data-umami-event="roadmap" data-umami-event-where="menu">Roadmap</a>
+        </nav>
+        <a class="button" href="index.html#install" data-umami-event="install-docker" data-umami-event-where="header">Install<span>&nbsp;with Docker</span></a>
+      </div>
+    </header>
+
+    <main id="main">
+      <div class="wrap page">
+        <div class="doc">
+          <h1>Roadmap</h1>
+          <p class="lead">Backup Atlas does its whole job today: catalog, search, backup copies and backup planning. Here's what comes next, and what's done.</p>
+
+          <section>
+            <h2>Coming up</h2>
+            <ul class="roadmap">
+              <li>
+                <span class="state soon">Next</span>
+                <div>
+                  <h3>Ready-made Docker image</h3>
+                  <p>Install without building from source.</p>
+                </div>
+              </li>
+              <li>
+                <span class="state">Planned</span>
+                <div>
+                  <h3>Several teams on one server</h3>
+                  <p>Separate catalogs, plans and users for each team or company, kept apart on one installation.</p>
+                </div>
+              </li>
+              <li>
+                <span class="state">Planned</span>
+                <div>
+                  <h3>Single sign-on</h3>
+                  <p>Sign in with your company account (OpenID Connect, such as Microsoft Entra ID, Google Workspace or Authentik) instead of one shared password.</p>
+                </div>
+              </li>
+              <li>
+                <span class="state">Planned</span>
+                <div>
+                  <h3>Google Drive and OneDrive</h3>
+                  <p>Scan your cloud drives and search them next to your discs and NAS, and count them as a copy in your 3-2-1 picture.</p>
+                </div>
+              </li>
+              <li>
+                <span class="state">Planned</span>
+                <div>
+                  <h3>Email and webhook alerts</h3>
+                  <p>Hear about it when files have waited too long for a backup, or new folders are in no backup set.</p>
+                </div>
+              </li>
+              <li>
+                <span class="state">Planned</span>
+                <div>
+                  <h3>Verify a disc</h3>
+                  <p>Scan a disc again and compare it with its first scan, to catch files that went missing or unreadable.</p>
+                </div>
+              </li>
+              <li>
+                <span class="state">Planned</span>
+                <div>
+                  <h3>Command-line scanner</h3>
+                  <p>Scan huge shares, and folders the browser can't open, from a terminal on any computer.</p>
+                </div>
+              </li>
+            </ul>
+          </section>
+
+          <section>
+            <h2>Done</h2>
+            <ul class="roadmap">
+              <li>
+                <span class="state">Done</span>
+                <div>
+                  <h3>Scan and catalog</h3>
+                  <p>Add a Blu-ray or folder; its file tree is saved.</p>
+                </div>
+              </li>
+              <li>
+                <span class="state">Done</span>
+                <div>
+                  <h3>Browse and search</h3>
+                  <p>Folder tree, file table and search across every disc.</p>
+                </div>
+              </li>
+              <li>
+                <span class="state">Done</span>
+                <div>
+                  <h3>Home server setup</h3>
+                  <p>One Docker container with a login.</p>
+                </div>
+              </li>
+              <li>
+                <span class="state">Done</span>
+                <div>
+                  <h3>File details and ZIP contents</h3>
+                  <p>Photo, video and music details; files inside ZIP archives.</p>
+                </div>
+              </li>
+              <li>
+                <span class="state">Done</span>
+                <div>
+                  <h3>Catalog tools</h3>
+                  <p>Backup copies, photo previews, search filters, saved searches, catalog backup, CSV export and import.</p>
+                </div>
+              </li>
+              <li>
+                <span class="state">Done</span>
+                <div>
+                  <h3>Music and NAS folders</h3>
+                  <p>Folder sources, tracklists, the album shelf and album covers.</p>
+                </div>
+              </li>
+              <li>
+                <span class="state">Done</span>
+                <div>
+                  <h3>Backup planning</h3>
+                  <p>Rescan a source in place, backup plans and sets, suggested discs for any media, disc labels and the backup status page.</p>
+                </div>
+              </li>
+              <li>
+                <span class="state">Done</span>
+                <div>
+                  <h3>Phone layout</h3>
+                  <p>Bottom tabs, two-line rows and bottom sheets, for checking which disc holds a file at the shelf.</p>
+                </div>
+              </li>
+              <li>
+                <span class="state">Done</span>
+                <div>
+                  <h3>Ready for the internet</h3>
+                  <p>An HTTPS-only mode, login limits per address and a security log, for a catalog behind a reverse proxy.</p>
+                </div>
+              </li>
+            </ul>
+          </section>
+
+          <div class="card idea">
+            <p>Missing something you need? Ideas and bug reports help decide what comes next.</p>
+            <a class="button" href="https://github.com/gergob/backup-atlas/issues" data-umami-event="github" data-umami-event-where="roadmap">Send an idea</a>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap">
+        <p><img src="favicon.svg" alt="" width="24" height="24" /><strong>Backup Atlas</strong> · a map of your backups</p>
+        <nav aria-label="Footer">
+          <a href="install.html" data-umami-event="install-guide" data-umami-event-where="footer">Install guide</a>
+          <a href="roadmap.html" data-umami-event="roadmap" data-umami-event-where="footer">Roadmap</a>
+          <a href="privacy.html">Privacy</a>
+          <a href="index.html#built">Built with AI coding agents</a>
+          <a href="https://github.com/gergob/backup-atlas" data-umami-event="github" data-umami-event-where="footer">Source code</a>
+        </nav>
+      </div>
+    </footer>
+  </body>
+</html>

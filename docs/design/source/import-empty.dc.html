@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Catalog import on a new install</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F6F5F2}
+a{color:#0F766E}a:hover{color:#115E59}
+button{font:inherit;cursor:pointer;color:inherit}
+input{font:inherit}
+
+</style>
+</helmet>
+<div style="width: 1100px; height: 840px; overflow: hidden; display: flex; flex-direction: column; font-family: Inter, system-ui, sans-serif; color: #18181B; font-size: 14px; background: #F6F5F2">
+<header style="height: 60px; flex-shrink: 0; display: flex; align-items: center; gap: 16px; padding: 0 20px; background: #FFFFFF; border-bottom: 1px solid #E7E5E0">
+    <div style="display: flex; align-items: center; gap: 10px; width: 264px"><svg width="30" height="30" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="15" fill="#0F766E"></rect><path d="M32 20C26 16 18 15 10 16V47C18 46 26 47 32 51Z" fill="#FFFFFF"></path><path d="M32 20C38 16 46 15 54 16V47C46 46 38 47 32 51Z" fill="#FFFFFF" fill-opacity="0.85"></path><path d="M32 20V51" stroke="#0F766E" stroke-width="1.4" stroke-opacity="0.5"></path><circle cx="21" cy="32" r="7.5" fill="none" stroke="#0F766E" stroke-width="1.6"></circle><circle cx="21" cy="32" r="2" fill="#0F766E"></circle><circle cx="43" cy="32" r="8" fill="#FDE68A" stroke="#D9A400" stroke-width="1.2"></circle><circle cx="43" cy="32" r="4.5" fill="none" stroke="#D9A400" stroke-width="1.2"></circle><circle cx="43" cy="32" r="2" fill="#0F766E"></circle></svg><span style="font-weight: 700; font-size: 16px; letter-spacing: -0.01em">Backup Atlas</span></div>
+    <label style="flex: 1 1 360px; max-width: 640px; height: 40px; display: flex; align-items: center; gap: 10px; padding: 0 12px; background: #F6F5F2; border: 1px solid #E7E5E0; border-radius: 10px; color: #6B6A72">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>
+      <input aria-label="Search all discs" placeholder="Search 8,412 files on 4 discs" style="flex: 1; border: 0; background: transparent; outline: none; font: inherit; color: #18181B">
+      <kbd style="border: 1px solid #D6D3CD; border-radius: 6px; background: #FFFFFF; padding: 1px 6px; font-size: 11px; font-family: 'JetBrains Mono', ui-monospace, monospace">/</kbd>
+    </label>
+    <div style="margin-left: auto; display: flex; align-items: center; gap: 8px">
+      <button style="height: 40px; padding: 0 16px; border: 0; border-radius: 10px; background: #0F766E; color: #FFFFFF; font-weight: 600; display: flex; align-items: center; gap: 8px; white-space: nowrap"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>Add disc</button>
+      <button aria-label="Theme" style="width: 40px; height: 40px; border: 1px solid #E7E5E0; border-radius: 10px; background: #FFFFFF; color: #52515A; display: flex; align-items: center; justify-content: center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg></button>
+      <button aria-label="Sign out" style="width: 40px; height: 40px; border: 1px solid #E7E5E0; border-radius: 10px; background: #FFFFFF; color: #52515A; display: flex; align-items: center; justify-content: center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4M10 17l5-5-5-5M15 12H3"></path></svg></button>
+    </div>
+  </header>
+  <main style="flex: 1; display: flex; align-items: center; justify-content: center">
+    <div style="width: 460px; box-sizing: border-box; background: #FFFFFF; border: 1px solid #E7E5E0; border-radius: 16px; padding: 36px 32px; display: flex; flex-direction: column; align-items: center; gap: 12px; text-align: center">
+      <svg width="56" height="56" viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="16" fill="#DDF0EC"></circle><circle cx="17" cy="17" r="4" fill="#FFFFFF" stroke="#0F766E" stroke-width="2"></circle></svg>
+      <h1 style="margin: 0; font-size: 22px; font-weight: 700; letter-spacing: -0.02em">No discs yet</h1>
+      <p style="margin: 0; color: #6B6A72">Scan your first Blu-ray to start the catalog, or bring back a catalog you backed up.</p>
+      <div style="display: flex; gap: 8px; margin-top: 8px">
+        <button style="height: 40px; padding: 0 16px; border: 0; border-radius: 10px; background: #0F766E; color: #FFFFFF; font-weight: 600; display: flex; align-items: center; gap: 8px; white-space: nowrap"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>Add your first disc</button>
+        <button style="height: 40px; padding: 0 16px; border: 1px solid #E7E5E0; border-radius: 10px; background: #FFFFFF; font-weight: 500; display: flex; align-items: center; gap: 8px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5" rx="8" ry="3"></ellipse><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"></path></svg>Import a catalog</button>
+      </div>
+      <div style="font-size: 12px; color: #6B6A72; margin-top: 4px">Takes a .db file made with Back up. Older backups are upgraded on import.</div>
+    </div>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1100,"height":840}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {};
+  }
+}
+</script>
+</body>
+</html>

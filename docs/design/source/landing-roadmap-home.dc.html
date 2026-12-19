@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Backup Atlas home page: roadmap</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#0f5f58}a:hover{color:#0f3f3b}
+button{font:inherit;cursor:pointer}
+
+</style>
+</helmet>
+<div style="width:1280px;height:1120px;box-sizing:border-box;padding:72px 96px;background:#f6f5f2;font-family:Inter,system-ui,sans-serif;color:#18181b;display:flex;flex-direction:column;gap:14px">
+<p style="margin:0;color:#0f766e;font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase">Roadmap</p>
+<h2 style="margin:0;font-size:40px;line-height:1.15;font-weight:700;letter-spacing:-0.03em">What's coming next</h2>
+<p style="margin:0;max-width:720px;color:#3f3e45;font-size:18px;line-height:1.55">Backup Atlas does its whole job today. Here is what each step does. Tell us which one you'd use.</p>
+<div style="margin-top:22px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;align-items:start">
+<sc-for list="{{lanes}}" as="lane" hint-placeholder-count="3">
+<div style="padding:16px 16px 4px;border-radius:12px;background:#efede8">
+<div style="display:flex;align-items:baseline;justify-content:space-between;padding-bottom:12px">
+<h3 style="margin:0;font-size:20px;font-weight:700;letter-spacing:-0.01em">{{lane.name}}</h3>
+<span style="color:#6b6a72;font-size:13px">{{lane.note}}</span>
+</div>
+<sc-for list="{{lane.items}}" as="item" hint-placeholder-count="2">
+<div style="margin-bottom:12px;padding:16px;border:1px solid #e7e5e0;border-radius:10px;background:#fff;display:flex;flex-direction:column;align-items:flex-start;gap:8px">
+<div style="width:100%;display:flex;align-items:flex-start;gap:10px">
+<h4 style="flex:1;margin:0;font-size:16px;font-weight:650;line-height:1.35">{{item.title}}</h4>
+<sc-if value="{{item.tag}}" hint-placeholder-val="{{ false }}"><span style="padding:2px 8px;border-radius:999px;font-size:11px;font-weight:700;white-space:nowrap;{{item.pill}}">{{item.state}}</span></sc-if>
+</div>
+<p style="margin:0;color:#3f3e45;font-size:15px;line-height:1.55">{{item.text}}</p>
+<button onClick="{{item.want}}" aria-pressed="{{item.wanted}}" style="{{item.wantStyle}}">{{item.wantLabel}}</button>
+</div>
+</sc-for>
+</div>
+</sc-for>
+</div>
+<div style="margin-top:28px;padding:24px 28px;border-radius:12px;background:#0f3f3b;color:#e6f2f0;display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap">
+<div style="display:flex;flex-direction:column;gap:4px;max-width:560px">
+<h3 style="margin:0;color:#fff;font-size:20px;font-weight:700;letter-spacing:-0.01em">Missing something?</h3>
+<p style="margin:0;font-size:15px;line-height:1.55">Open an issue on GitHub. Ideas and bug reports decide what comes next, and you can follow the answer there.</p>
+</div>
+<div style="display:flex;gap:10px;flex-wrap:wrap">
+<a href="#" onClick="{{ghIdea}}" style="min-height:44px;padding:0 18px;border-radius:8px;background:#fde68a;color:#5c4300;font-size:15px;font-weight:600;text-decoration:none;display:flex;align-items:center;gap:8px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14"/><path d="M5 12h14"/></svg> Suggest a feature</a>
+<a href="#" onClick="{{ghBug}}" style="min-height:44px;padding:0 18px;border-radius:8px;border:1px solid #3f7a74;color:#e6f2f0;font-size:15px;font-weight:600;text-decoration:none;display:flex;align-items:center">Report a bug</a>
+</div>
+</div>
+<div style="margin-top:8px;display:flex;justify-content:space-between;align-items:center;gap:16px">
+<span style="font-size:15px"><a href="#" style="font-weight:600">The whole roadmap, and what's done →</a></span>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":1120}}'>
+const ITEMS = [
+  { id: 'docker-image', state: 'Next', lane: 'now', title: 'Ready-made Docker image', text: 'Pull one image and start it with the compose file. No building from source.' },
+  { id: 'verify-disc', state: 'Planned', lane: 'next', title: 'Verify a disc', text: 'Read a disc again and compare it with its checksums, to catch files that went missing or unreadable.' },
+  { id: 'alerts', state: 'Planned', lane: 'next', title: 'Email and webhook alerts', text: 'Hear about it when files have waited too long for a backup, or new folders are in no backup set.' },
+  { id: 'restore-map', state: 'New', lane: 'next', title: 'Restore map', text: 'When a drive or NAS dies, see which discs to fetch to get every file back.' },
+  { id: 'scheduled-scans', state: 'New', lane: 'later', title: 'Scheduled scans and a command-line scanner', text: 'The server rescans your NAS folders on a schedule; a terminal scanner handles huge shares.' },
+  { id: 'cloud-drives', state: 'Planned', lane: 'later', title: 'Google Drive and OneDrive', text: 'Scan your cloud drives and count them as a copy in your 3-2-1 picture.' },
+  { id: 'teams-sso', state: 'If asked for', lane: 'later', title: 'Several teams, single sign-on', text: 'Separate catalogs per team, and sign in with your company account.' },
+];
+const PILL = { 'Next': 'background:#fde68a;color:#5c4300', 'New': 'background:#e6f2f0;color:#0f5f58', 'Planned': 'background:#efede8;color:#4a4950', 'If asked for': 'background:#ffffff;color:#6b6a72;box-shadow:inset 0 0 0 1px #d9d6cf' };
+
+const LANES = [
+  { id: 'now', name: 'Now', note: 'Being built' },
+  { id: 'next', name: 'Next', note: 'Planned next' },
+  { id: 'later', name: 'Later', note: 'Later, or if asked for' },
+];
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { want: {}, tab: 'next', log: 'nothing yet' }; }
+  item(it) {
+    const s = this.state, wanted = !!s.want[it.id];
+    return { ...it, pill: PILL[it.state], tag: it.state !== 'Planned' && it.state !== 'Next',
+      wanted: String(wanted), wantLabel: wanted ? 'Counted, thanks' : 'I want this',
+      wantStyle: 'align-self:center;margin-top:4px;min-height:36px;padding:0 20px;border-radius:8px;font-size:14px;font-weight:600;' + (wanted ? 'border:1px solid #b9dcd7;background:#e6f2f0;color:#0f5f58' : 'border:0;background:#0f766e;color:#fff'),
+      want: () => this.setState({ want: { ...s.want, [it.id]: !wanted }, log: wanted ? s.log : 'roadmap-want { item: "' + it.id + '" }' }) };
+  }
+  renderVals() {
+    const s = this.state;
+    return {
+      ghIdea: (e) => { e.preventDefault(); this.setState({ log: 'github { where: "roadmap-home", kind: "idea" }' }); },
+      ghBug: (e) => { e.preventDefault(); this.setState({ log: 'github { where: "roadmap-home", kind: "bug" }' }); },
+      log: s.log,
+      lanes: LANES.map((l) => ({ ...l, items: ITEMS.filter((i) => i.lane === l.id).map((i) => this.item(i)) })),
+      tabs: LANES.map((l) => ({ ...l, count: ITEMS.filter((i) => i.lane === l.id).length, sel: String(s.tab === l.id),
+        style: 'flex:1;min-height:44px;border:0;border-radius:8px;font-size:15px;font-weight:600;' + (s.tab === l.id ? 'background:#fff;color:#18181b;box-shadow:0 1px 2px rgba(0,0,0,.08)' : 'background:transparent;color:#6b6a72'),
+        pick: () => this.setState({ tab: l.id }) })),
+      lane: LANES.find((l) => l.id === s.tab),
+      tabItems: ITEMS.filter((i) => i.lane === s.tab).map((i) => this.item(i)),
+    };
+  }
+}
+</script>
+</body>
+</html>

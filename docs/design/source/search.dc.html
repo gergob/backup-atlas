@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Search across discs</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F6F5F2}
+a{color:#0F766E}a:hover{color:#115E59}
+button{font:inherit;cursor:pointer}
+.row:hover{background:#F6F5F2}
+</style>
+</helmet>
+<div style="min-height: 900px; display: flex; flex-direction: column; font-family: Inter, system-ui, sans-serif; color: #18181B; font-size: 14px; background: #F6F5F2">
+
+  <header style="height: 60px; display: flex; align-items: center; gap: 16px; padding: 0 20px; background: #FFFFFF; border-bottom: 1px solid #E7E5E0; flex-wrap: wrap">
+    <div style="display: flex; align-items: center; gap: 10px; width: 264px">
+      <svg width="30" height="30" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="15" fill="#0F766E"></rect><path d="M32 20C26 16 18 15 10 16V47C18 46 26 47 32 51Z" fill="#FFFFFF"></path><path d="M32 20C38 16 46 15 54 16V47C46 46 38 47 32 51Z" fill="#FFFFFF" fill-opacity="0.85"></path><path d="M32 20V51" stroke="#0F766E" stroke-width="1.4" stroke-opacity="0.5"></path><circle cx="21" cy="32" r="7.5" fill="none" stroke="#0F766E" stroke-width="1.6"></circle><circle cx="21" cy="32" r="2" fill="#0F766E"></circle><circle cx="43" cy="32" r="8" fill="#FDE68A" stroke="#D9A400" stroke-width="1.2"></circle><circle cx="43" cy="32" r="4.5" fill="none" stroke="#D9A400" stroke-width="1.2"></circle><circle cx="43" cy="32" r="2" fill="#0F766E"></circle></svg>
+      <span style="font-weight: 700; font-size: 16px; letter-spacing: -0.01em">Backup Atlas</span>
+    </div>
+    <label style="flex: 1 1 360px; max-width: 640px; height: 40px; display: flex; align-items: center; gap: 10px; padding: 0 12px; background: #FFFFFF; border: 1.5px solid #0F766E; box-shadow: 0 0 0 4px #DDF0EC; border-radius: 10px; color: #6B6A72">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>
+      <input aria-label="Search all discs" value="photos5" style="flex: 1; border: 0; background: transparent; outline: none; font: inherit; color: #18181B">
+      <button aria-label="Clear search" style="border: 0; background: transparent; color: #6B6A72; padding: 4px; display: flex"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"></path></svg></button>
+    </label>
+    <div style="margin-left: auto; display: flex; align-items: center; gap: 8px">
+      <button style="height: 40px; padding: 0 16px; border: 0; border-radius: 10px; background: #0F766E; color: #FFFFFF; font-weight: 600; display: flex; align-items: center; gap: 8px">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>Add disc
+      </button>
+      <button aria-label="Sign out" style="width: 40px; height: 40px; border: 1px solid #E7E5E0; border-radius: 10px; background: #FFFFFF; color: #52515A; display: flex; align-items: center; justify-content: center">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4M10 17l5-5-5-5M15 12H3"></path></svg>
+      </button>
+    </div>
+  </header>
+
+  <div style="flex: 1; display: flex; min-height: 0">
+  <main style="flex: 1; max-width: 1080px; width: 100%; margin: 0 auto; box-sizing: border-box; padding: 24px 24px 40px; display: flex; flex-direction: column; gap: 20px">
+    <div style="display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap">
+      <h1 style="margin: 0; font-size: 22px; font-weight: 700; letter-spacing: -0.02em">5 files match “photos5”</h1>
+      <span style="color: #6B6A72">on 2 of 4 discs · 26.9 GB · press Enter to open the selected folder</span>
+    </div>
+    <sc-for list="{{groups}}" as="g" hint-placeholder-count="2">
+      <section style="background: #FFFFFF; border: 1px solid #E7E5E0; border-radius: 14px; overflow: hidden">
+        <header style="display: flex; align-items: center; gap: 10px; padding: 12px 16px; border-bottom: 1px solid #EFEDE8; background: #FBFAF8">
+          <svg width="22" height="22" viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="16" fill="{{g.tint}}"></circle><circle cx="17" cy="17" r="4" fill="#FFFFFF" stroke="{{g.hue}}" stroke-width="2"></circle></svg>
+          <span style="font-weight: 600">{{g.disc}}</span>
+          <span style="color: #6B6A72; font-size: 13px">{{g.count}}</span>
+        </header>
+        <sc-for list="{{g.items}}" as="r" hint-placeholder-count="3">
+          <div class="row" style="display: flex; align-items: center; gap: 12px; padding: 10px 16px; border-bottom: 1px solid #F3F1EC; background: {{r.bg}}; flex-wrap: wrap">
+            <span style="width: 30px; height: 30px; border-radius: 8px; background: #FDF1DC; color: #8A4B08; display: flex; align-items: center; justify-content: center; font-size: 10px; font-weight: 700; font-family: 'JetBrains Mono', monospace">ZIP</span>
+            <div style="flex: 1; min-width: 220px">
+              <div style="font-weight: 500">{{r.pre}}<mark style="background: #FDE68A; color: #18181B; border-radius: 3px; padding: 0 1px">photos5</mark>{{r.post}}</div>
+              <div style="font-size: 12px; color: #6B6A72; font-family: 'JetBrains Mono', monospace">{{r.path}}</div>
+            </div>
+            <span style="width: 64px; text-align: right; font-variant-numeric: tabular-nums">{{r.size}}</span>
+            <span style="width: 170px; color: #6B6A72; font-variant-numeric: tabular-nums">{{r.date}}</span>
+            <a href="#" style="font-weight: 500; text-decoration: none; font-size: 13px">Open folder →</a>
+          </div>
+        </sc-for>
+      </section>
+    </sc-for>
+  </main>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const r = (pre, post, path, size, date, sel) => ({ pre, post, path, size, date, bg: sel ? '#E6F2F0' : 'transparent' });
+    return {
+      groups: [
+        { disc: 'photo-archive-3', count: '3 matches', hue: '#0F766E', tint: '#DDF0EC', items: [
+          r('phone-', '-1.zip', '/projects', '22 GB', 'Dec 3, 2026, 7:01 PM', true),
+          r('phone-', '.zip', '/projects', '2.3 GB', 'Dec 3, 2026, 6:52 PM'),
+          r('phone-', '-index.txt', '/projects/lightroom-exports', '12 KB', 'Dec 3, 2026, 6:40 PM'),
+        ] },
+        { disc: 'photo-archive-2', count: '2 matches', hue: '#C2410C', tint: '#FCEBDF', items: [
+          r('backup-', '-part1.zip', '/2025/phone', '1.4 GB', 'Jun 14, 2025, 9:12 AM'),
+          r('backup-', '-part2.zip', '/2025/phone', '1.2 GB', 'Jun 14, 2025, 9:20 AM'),
+        ] },
+      ],
+    };
+  }
+}
+</script>
+</body>
+</html>

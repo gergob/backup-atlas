@@ -1,0 +1,27 @@
+services:
+  whereisit:
+    build: .
+    ports:
+      # BIND=127.0.0.1 in .env when a proxy on this computer is the way in: then nobody else reaches the port.
+      - "${BIND:-0.0.0.0}:${PORT:-3000}:3000"
+    user: "${APP_UID:-1000}:${APP_GID:-1000}"   # the owner of the catalog folder
+    read_only: true
+    tmpfs: [/tmp]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    # Values come from .env next to this file (copy .env.example to start).
+    environment:
+      APP_USERNAME: ${APP_USERNAME:?Set APP_USERNAME in .env}
+      APP_PASSWORD: ${APP_PASSWORD:?Set APP_PASSWORD in .env}
+      SESSION_SECRET: ${SESSION_SECRET:-}
+      HTTPS_ONLY: ${HTTPS_ONLY:-}
+      PROXY_ADDRESS: ${PROXY_ADDRESS:-}
+      BIND: ${BIND:-}
+    volumes:
+      - ${DATA_PATH:-./data}:/data   # the catalog database lives here (DATA_PATH in .env); back this folder up
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://localhost:3000/api/health').then(r => process.exit(r.ok ? 0 : 1), () => process.exit(1))"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+    restart: unless-stopped

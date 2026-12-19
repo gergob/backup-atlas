@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <!-- Keeps the privacy page true: the browser itself refuses anything from another site, but for our own visit counter. -->
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://stats.backup-atlas.com; connect-src 'self' https://stats.backup-atlas.com; base-uri 'none'; form-action 'none'" />
+    <title>Install guide · Backup Atlas</title>
+    <meta name="description" content="How to install Backup Atlas on a home server with Docker, and scan your first disc." />
+    <meta name="theme-color" content="#FFFFFF" />
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png" />
+    <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+    <link rel="preload" href="fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="style.css" />
+    <script defer src="site.js"></script>
+    <script defer src="https://stats.backup-atlas.com/backup-atlas.js" data-website-id="a0780560-c1c9-4461-8b53-7a240bfe6100" data-domains="backup-atlas.com" data-do-not-track="true" data-before-send="cleanVisit"></script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to the content</a>
+    <header class="site-header">
+      <div class="wrap">
+        <a class="brand" href="index.html"><img src="favicon.svg" alt="" width="32" height="32" />Backup Atlas</a>
+        <nav aria-label="Main">
+          <a href="index.html#features">Features</a>
+          <a href="index.html#planning">Backup planning</a>
+          <a href="install.html" aria-current="page" data-umami-event="install-guide" data-umami-event-where="menu">Install guide</a>
+          <a href="index.html#safety">Data safety</a>
+          <a href="index.html#faq">FAQ</a>
+          <a href="roadmap.html" data-umami-event="roadmap" data-umami-event-where="menu">Roadmap</a>
+        </nav>
+        <a class="button" href="index.html#install" data-umami-event="install-docker" data-umami-event-where="header">Install<span>&nbsp;with Docker</span></a>
+      </div>
+    </header>
+
+    <main id="main">
+      <div class="wrap page with-toc">
+        <aside>
+          <nav aria-label="On this page">
+            <p class="eyebrow">On this page</p>
+            <a href="#requirements">What you need</a>
+            <a href="#install">Install</a>
+            <a href="#settings">Settings</a>
+            <a href="#first-disc">Scan your first disc</a>
+            <a href="#https">Use it away from home</a>
+            <a href="#updating">Updating</a>
+            <a href="#backup">Back up the catalog</a>
+          </nav>
+        </aside>
+        <div class="doc">
+          <h1>Install guide</h1>
+          <p class="lead">About ten minutes from nothing to your first disc in the catalog.</p>
+          <p class="note">Back up <code>./data</code> before each update.</p>
+
+          <section id="requirements">
+            <h2>What you need</h2>
+            <ul>
+              <li>A machine that is always on and runs Docker with the Compose plugin: a home server, a NAS with Docker support, or a spare PC. Intel/AMD and ARM both work.</li>
+              <li>A little disk space: the catalog is one SQLite file, usually tens of megabytes, more with photo previews.</li>
+              <li>For scanning: a computer with a Blu-ray or DVD drive, or access to the folder you want to catalog, and Chrome, Edge, Firefox or Safari.</li>
+            </ul>
+          </section>
+
+          <section id="install">
+            <h2>Install</h2>
+            <p>Make a folder for Backup Atlas on your server and save this as <code>docker-compose.yml</code> in it:</p>
+            <div class="compose">
+              <pre class="code" tabindex="0" aria-label="docker-compose.yml"><code>services:
+  backup-atlas:
+    image: ghcr.io/gergob/backup-atlas:latest
+    restart: unless-stopped
+    ports: ["3000:3000"]
+    user: "1000:1000"  <i># yours: id -u, id -g</i>
+    environment:
+      APP_USERNAME: "you"
+      APP_PASSWORD: "[CHOOSE A PASSWORD]"
+      SESSION_SECRET: "[A LONG RANDOM STRING]"
+    volumes: ["./data:/data"]
+    <i># The app needs to write only to ./data, so nothing else is open to it.</i>
+    read_only: true
+    tmpfs: [/tmp]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]</code></pre>
+            </div>
+            <p>A <code>$</code> in the password is written <code>$$</code> in this file. On Linux, <code>user</code> must be the owner of the <code>data</code> folder: run <code>id -u</code> and <code>id -g</code> and put in what they say.</p>
+            <p>Then create the folder for the catalog and start the app. Create it yourself: a folder Docker makes belongs to root, and the app can't write to it.</p>
+            <pre class="code" tabindex="0" aria-label="Commands to start"><code><b>$ mkdir -p data</b>
+<b>$ docker compose up -d</b></code></pre>
+            <p>Open <code>http://your-server:3000</code> and sign in. If the page doesn't open, <code>docker compose logs</code> says why.</p>
+          </section>
+
+          <section id="settings">
+            <h2>Settings</h2>
+            <p>Everything is set with environment variables in the compose file.</p>
+            <div class="table" tabindex="0" role="region" aria-label="Settings">
+              <table>
+                <thead>
+                  <tr><th scope="col">Variable</th><th scope="col">Required</th><th scope="col">What it does</th></tr>
+                </thead>
+                <tbody>
+                  <tr><th scope="row"><code>APP_USERNAME</code></th><td>Yes</td><td>The username you sign in with.</td></tr>
+                  <tr><th scope="row"><code>APP_PASSWORD</code></th><td>Yes</td><td>Your password. Changing it signs out every session.</td></tr>
+                  <tr><th scope="row"><code>SESSION_SECRET</code></th><td>Recommended</td><td>Signs the login cookie. Make one with <code>openssl rand -hex 32</code>. Without it, every restart signs you out.</td></tr>
+                  <tr><th scope="row"><code>HTTPS_ONLY</code></th><td>No</td><td><code>true</code> when the app can be reached from the internet. See <a href="#https">Use it away from home</a>.</td></tr>
+                  <tr><th scope="row"><code>BIND</code></th><td>No</td><td>Set it to <code>127.0.0.1</code> when the HTTPS proxy runs on the same computer, and the <code>ports</code> line to <code>127.0.0.1:3000:3000</code>, so nobody else reaches the port. Only together: see <a href="#https">Use it away from home</a>.</td></tr>
+                  <tr><th scope="row"><code>PROXY_ADDRESS</code></th><td>No</td><td>The proxy's IP address, when it runs on another computer or container. Use it instead of <code>BIND</code>.</td></tr>
+                  <tr><th scope="row"><code>PORT</code></th><td>No</td><td>Port inside the container. Default 3000.</td></tr>
+                  <tr><th scope="row"><code>DATA_DIR</code></th><td>No</td><td>Where the catalog lives inside the container. Default <code>/data</code>.</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p>Sessions last 30 days, or until you sign out. After 10 failed logins within 15 minutes, logins from that address are blocked for the rest of that window.</p>
+          </section>
+
+          <section id="first-disc">
+            <h2>Scan your first disc</h2>
+            <ol>
+              <li>Put the disc in the drive of the computer you're browsing from, or connect the drive or share.</li>
+              <li>Click <b>Add disc</b>, then <b>Choose folder</b>, and pick the disc's drive or the folder.</li>
+              <li>Say whether it's a disc or a folder, and give it the name written on the disc. If it holds photos, save the photo previews too.</li>
+              <li>Save. You can eject the disc now; everything you need is in the catalog.</li>
+            </ol>
+            <p>When the files in a NAS folder change, open it and choose <b>Rescan</b>. You see what was added, changed and removed before anything is saved, and its notes and the previews of unchanged files stay. A share of tens of terabytes is fine: the scan is sent in parts.</p>
+          </section>
+
+          <section id="https">
+            <h2>Use it away from home</h2>
+            <p>Backup Atlas speaks plain HTTP, which is fine on your home network. To reach it from outside, put it behind something that adds HTTPS, such as Caddy, Traefik or nginx, instead of opening port 3000 to the internet. Safest of all is a VPN such as Tailscale, or Cloudflare Access in front: then strangers never even see the login page.</p>
+            <p>When the app can be reached from the internet, change the <code>ports</code> line of the compose file and add to its <code>environment</code>. With the proxy on the same computer:</p>
+            <pre class="code" tabindex="0" aria-label="Settings for the internet"><code>    ports: ["127.0.0.1:3000:3000"]
+    environment:
+      HTTPS_ONLY: "true"
+      BIND: "127.0.0.1"
+      <i># ...and what was there</i></code></pre>
+            <p>Change both lines, never only <code>BIND</code>: with the port still open to everyone, others could pretend to be the proxy. If the proxy runs on another computer or container, leave <code>ports</code> as it was and set <code>PROXY_ADDRESS</code> to its IP address instead of <code>BIND</code>.</p>
+            <p>The app doesn't start with <code>HTTPS_ONLY</code> unless one of the two is set, the password has at least 16 characters and <code>SESSION_SECRET</code> is set. It then refuses plain HTTP, also at home, and ties the login to your host name.</p>
+            <p>With Caddy, this is the whole proxy:</p>
+            <pre class="code" tabindex="0" aria-label="Caddyfile"><code>atlas.example.com {
+    reverse_proxy 127.0.0.1:3000
+}</code></pre>
+            <p>Use one proxy, not two in a row, and let it send <code>X-Forwarded-For</code> and <code>X-Forwarded-Proto</code>. Caddy and Traefik do that on their own; nginx needs these lines:</p>
+            <pre class="code" tabindex="0" aria-label="nginx settings"><code>proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+proxy_set_header X-Forwarded-Proto $scheme;
+client_max_body_size 1g;</code></pre>
+            <p>The last one is the upload limit: nginx refuses anything over 1 MB without it. Scans and previews are sent in parts of up to 32 MB, and importing a catalog uploads the whole backup file at once, so keep the limit above the size of your backups, whatever proxy you use.</p>
+            <p>Logins, failed logins, downloads, imports and deletes are written to the container's log with their address, for you or fail2ban.</p>
+          </section>
+
+          <section id="updating">
+            <h2>Updating</h2>
+            <p><a href="#backup">Back up first</a>, then pull the new image. The database is upgraded automatically when the app starts.</p>
+            <pre class="code" tabindex="0" aria-label="Commands to update"><code><b>$ docker compose pull</b>
+<b>$ docker compose up -d</b></code></pre>
+          </section>
+
+          <section id="backup">
+            <h2>Back up the catalog</h2>
+            <p>The easy way: <b>Back up</b> at the bottom of the sidebar downloads the whole catalog as one file, with or without photo previews, while the app keeps running. The sidebar turns amber when the last backup is over 30 days old or a disc was added since. The same place has <b>Import catalog</b> to bring a backup back, and <b>Export CSV</b>.</p>
+            <p>From the server, everything is in the <code>./data</code> folder. Copy it while the app is stopped:</p>
+            <pre class="code" tabindex="0" aria-label="Commands to back up"><code><b>$ docker compose stop</b>
+<b>$ cp -a data "backup-$(date +%F)"</b>
+<b>$ docker compose start</b></code></pre>
+          </section>
+
+          <p class="next"><a href="index.html#faq">Read the FAQ</a> <a href="roadmap.html" data-umami-event="roadmap" data-umami-event-where="install">What's coming next <span aria-hidden="true">→</span></a></p>
+        </div>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap">
+        <p><img src="favicon.svg" alt="" width="24" height="24" /><strong>Backup Atlas</strong> · a map of your backups</p>
+        <nav aria-label="Footer">
+          <a href="install.html" data-umami-event="install-guide" data-umami-event-where="footer">Install guide</a>
+          <a href="roadmap.html" data-umami-event="roadmap" data-umami-event-where="footer">Roadmap</a>
+          <a href="privacy.html">Privacy</a>
+          <a href="index.html#built">Built with AI coding agents</a>
+          <a href="https://github.com/gergob/backup-atlas" data-umami-event="github" data-umami-event-where="footer">Source code</a>
+        </nav>
+      </div>
+    </footer>
+  </body>
+</html>

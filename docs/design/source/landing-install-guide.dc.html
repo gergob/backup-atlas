@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Backup Atlas install guide</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F6F5F2}
+a{color:#0F5F58}a:hover{color:#0F766E}
+</style>
+</helmet>
+<div style="font-family: Inter, ui-sans-serif, system-ui, sans-serif; color: #18181B; background: #F6F5F2; width: 100%; min-height: 100vh">
+
+<header style="background: #FFFFFF; border-bottom: 1px solid #E7E5E0">
+<nav style="max-width: 1200px; margin: 0 auto; padding: 14px 24px; display: flex; flex-wrap: wrap; align-items: center; gap: 20px">
+<a href="landing.dc.html" style="display: flex; align-items: center; gap: 10px; text-decoration: none; color: #18181B; flex-grow: 1">
+<img src="../../brand/backup-atlas-mark.svg" alt="" style="width: 32px; height: 32px">
+<span style="font-size: 18px; font-weight: 800; letter-spacing: -0.03em">Backup Atlas</span>
+</a>
+<a href="landing-install-guide.dc.html" style="font-size: 14px; color: #0F5F58; font-weight: 600; text-decoration: none">Install guide</a>
+<a href="landing-roadmap.dc.html" style="font-size: 14px; color: #3F3E45; text-decoration: none">Roadmap</a>
+<a href="landing.dc.html" style="font-size: 14px; color: #3F3E45; text-decoration: none">Home</a>
+</nav>
+</header>
+
+<div style="max-width: 1200px; margin: 0 auto; padding: 48px 24px 96px; display: flex; flex-wrap: wrap; gap: 48px; align-items: flex-start">
+<aside style="flex: 1 1 220px; max-width: 260px">
+<p style="margin: 0 0 12px; font-size: 12px; font-weight: 600; letter-spacing: 0.08em; color: #6B6A72">ON THIS PAGE</p>
+<nav style="display: flex; flex-direction: column; gap: 2px; font-size: 14px">
+<a href="#requirements" style="padding: 8px 12px; border-radius: 8px; color: #3F3E45; text-decoration: none">What you need</a>
+<a href="#install" style="padding: 8px 12px; border-radius: 8px; color: #3F3E45; text-decoration: none">Install</a>
+<a href="#settings" style="padding: 8px 12px; border-radius: 8px; color: #3F3E45; text-decoration: none">Settings</a>
+<a href="#first-disc" style="padding: 8px 12px; border-radius: 8px; color: #3F3E45; text-decoration: none">Scan your first disc</a>
+<a href="#https" style="padding: 8px 12px; border-radius: 8px; color: #3F3E45; text-decoration: none">Use it away from home</a>
+<a href="#updating" style="padding: 8px 12px; border-radius: 8px; color: #3F3E45; text-decoration: none">Updating</a>
+<a href="#backup" style="padding: 8px 12px; border-radius: 8px; color: #3F3E45; text-decoration: none">Back up the catalog</a>
+</nav>
+</aside>
+
+<main style="flex: 999 1 560px; min-width: 0; max-width: 760px; display: flex; flex-direction: column; gap: 48px; font-size: 16px; line-height: 1.65; color: #3F3E45">
+<div>
+<p style="display: inline-flex; align-items: center; gap: 8px; margin: 0 0 16px; font-size: 13px; color: #5C4300">Back up ./data before each update.</p>
+<h1 style="margin: 0; font-size: 44px; line-height: 1.1; font-weight: 800; letter-spacing: -0.03em; color: #18181B">Install guide</h1>
+<p style="margin: 14px 0 0; font-size: 18px">About ten minutes from nothing to your first disc in the catalog.</p>
+</div>
+
+<section id="requirements">
+<h2 style="margin: 0 0 12px; font-size: 26px; font-weight: 700; letter-spacing: -0.02em; color: #18181B">What you need</h2>
+<ul style="margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 6px">
+<li>A machine that is always on and runs Docker with the Compose plugin: a home server, a NAS with Docker support, or a spare PC. Intel/AMD and ARM both work.</li>
+<li>A little disk space: the catalog is one SQLite file, usually tens of megabytes, more with photo previews.</li>
+<li>For scanning: a computer with a Blu-ray or DVD drive, or access to the folder you want to catalog, and Chrome, Edge, Firefox or Safari.</li>
+</ul>
+</section>
+
+<section id="install">
+<h2 style="margin: 0 0 12px; font-size: 26px; font-weight: 700; letter-spacing: -0.02em; color: #18181B">Install</h2>
+<p style="margin: 0 0 16px">Make a folder for Backup Atlas on your server and save this as <code style="font-family: 'JetBrains Mono', monospace; font-size: 14px; background: #EFEDE8; padding: 2px 6px; border-radius: 6px">docker-compose.yml</code> in it:</p>
+<div style="background: #141413; border-radius: 12px; padding: 22px; font-family: 'JetBrains Mono', monospace; font-size: 14px; line-height: 1.75; color: #F6F5F2; overflow-x: auto; white-space: pre">services:
+  backup-atlas:
+    image: [YOUR REGISTRY]/backup-atlas:latest
+    restart: unless-stopped
+    ports: ["3000:3000"]
+    environment:
+      APP_USERNAME: you
+      APP_PASSWORD: [CHOOSE A PASSWORD]
+      SESSION_SECRET: [A LONG RANDOM STRING]
+    volumes: ["./data:/data"]</div>
+<p style="margin: 16px 0">Then start it and open <code style="font-family: 'JetBrains Mono', monospace; font-size: 14px; background: #EFEDE8; padding: 2px 6px; border-radius: 6px">http://your-server:3000</code>:</p>
+<div style="background: #141413; border-radius: 12px; padding: 18px 22px; font-family: 'JetBrains Mono', monospace; font-size: 14px; color: #FDE68A; overflow-x: auto">$ docker compose up -d</div>
+</section>
+
+<section id="settings">
+<h2 style="margin: 0 0 12px; font-size: 26px; font-weight: 700; letter-spacing: -0.02em; color: #18181B">Settings</h2>
+<p style="margin: 0 0 16px">Everything is set with environment variables in the compose file.</p>
+<div style="overflow-x: auto; background: #FFFFFF; border: 1px solid #E7E5E0; border-radius: 12px">
+<table style="width: 100%; border-collapse: collapse; font-size: 15px; min-width: 520px">
+<thead><tr style="text-align: left; color: #6B6A72; font-size: 13px"><th style="padding: 12px 16px; border-bottom: 1px solid #EFEDE8; font-weight: 600">Variable</th><th style="padding: 12px 16px; border-bottom: 1px solid #EFEDE8; font-weight: 600">Required</th><th style="padding: 12px 16px; border-bottom: 1px solid #EFEDE8; font-weight: 600">What it does</th></tr></thead>
+<tbody>
+<sc-for list="{{vars}}" as="v" hint-placeholder-count="8">
+<tr><td style="padding: 12px 16px; border-bottom: 1px solid #F3F1EC; font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #18181B; white-space: nowrap">{{v.name}}</td><td style="padding: 12px 16px; border-bottom: 1px solid #F3F1EC">{{v.req}}</td><td style="padding: 12px 16px; border-bottom: 1px solid #F3F1EC">{{v.what}}</td></tr>
+</sc-for>
+</tbody>
+</table>
+</div>
+<p style="margin: 16px 0 0">Sessions last 30 days, or until you sign out. After 10 failed logins within 15 minutes, logins from that address are blocked for the rest of that window.</p>
+</section>
+
+<section id="first-disc">
+<h2 style="margin: 0 0 12px; font-size: 26px; font-weight: 700; letter-spacing: -0.02em; color: #18181B">Scan your first disc</h2>
+<ol style="margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 6px">
+<li>Put the disc in the drive of the computer you're browsing from, or connect the drive or share.</li>
+<li>Click <b>Add disc</b>, choose whether it's a disc or a folder, and pick it.</li>
+<li>Give it the name written on the disc. Turn on photo previews if it holds photos.</li>
+<li>Save. You can eject the disc now; everything you need is in the catalog.</li>
+</ol>
+<p style="margin: 16px 0 0">When the files in a NAS folder change, open it and choose <b>Rescan</b>. You see what was added, changed and removed before anything is saved, and its notes and previews stay. A share of tens of terabytes is fine: the scan is sent in parts.</p>
+</section>
+
+<section id="https">
+<h2 style="margin: 0 0 12px; font-size: 26px; font-weight: 700; letter-spacing: -0.02em; color: #18181B">Use it away from home</h2>
+<p style="margin: 0 0 16px">Backup Atlas speaks plain HTTP, which is fine on your home network. To reach it from outside, put it behind something that adds HTTPS, such as Caddy, Traefik or nginx, instead of opening port 3000 to the internet. Safest of all is a VPN such as Tailscale, or Cloudflare Access in front: then strangers never even see the login page.</p>
+<p style="margin: 0 0 16px">When the app can be reached from the internet, add this to the compose file's <code style="font-family: 'JetBrains Mono', monospace; font-size: 14px; background: #EFEDE8; padding: 2px 6px; border-radius: 6px">environment</code>:</p>
+<div style="background: #141413; border-radius: 12px; padding: 18px 22px; font-family: 'JetBrains Mono', monospace; font-size: 14px; line-height: 1.75; color: #F6F5F2; overflow-x: auto; white-space: pre">HTTPS_ONLY: "true"
+BIND: 127.0.0.1                # the proxy runs on this computer
+# PROXY_ADDRESS: 192.168.1.20  # or the proxy's address, if it runs elsewhere</div>
+<p style="margin: 16px 0 16px">With <code style="font-family: 'JetBrains Mono', monospace; font-size: 14px; background: #EFEDE8; padding: 2px 6px; border-radius: 6px">BIND</code>, also change the port line to <code style="font-family: 'JetBrains Mono', monospace; font-size: 14px; background: #EFEDE8; padding: 2px 6px; border-radius: 6px">ports: ["127.0.0.1:3000:3000"]</code>. The app doesn't start with <code style="font-family: 'JetBrains Mono', monospace; font-size: 14px; background: #EFEDE8; padding: 2px 6px; border-radius: 6px">HTTPS_ONLY</code> unless one of the two is set, the password has at least 16 characters and <code style="font-family: 'JetBrains Mono', monospace; font-size: 14px; background: #EFEDE8; padding: 2px 6px; border-radius: 6px">SESSION_SECRET</code> is set. It then refuses plain HTTP and ties the login to your host name.</p>
+<p style="margin: 0">Logins, failed logins, downloads, imports and deletes are written to the container's log with their address, for you or fail2ban. Importing a catalog uploads the whole backup file at once, so raise the proxy's upload limit above the size of your backups.</p>
+</section>
+
+<section id="updating">
+<h2 style="margin: 0 0 12px; font-size: 26px; font-weight: 700; letter-spacing: -0.02em; color: #18181B">Updating</h2>
+<p style="margin: 0 0 16px">Back up first (see below), then pull the new image. The database is upgraded automatically when the app starts.</p>
+<div style="background: #141413; border-radius: 12px; padding: 18px 22px; font-family: 'JetBrains Mono', monospace; font-size: 14px; line-height: 1.75; color: #FDE68A; overflow-x: auto; white-space: pre">$ docker compose pull
+$ docker compose up -d</div>
+</section>
+
+<section id="backup">
+<h2 style="margin: 0 0 12px; font-size: 26px; font-weight: 700; letter-spacing: -0.02em; color: #18181B">Back up the catalog</h2>
+<p style="margin: 0 0 12px">The easy way: <b>Back up</b> at the bottom of the sidebar downloads the whole catalog as one file, with or without photo previews, while the app keeps running. The sidebar turns amber when the last backup is over 30 days old or a disc was added since. The same place has <b>Import catalog</b> to bring a backup back, and <b>Export CSV</b>.</p>
+<p style="margin: 0">From the server, everything is in the <code style="font-family: 'JetBrains Mono', monospace; font-size: 14px; background: #EFEDE8; padding: 2px 6px; border-radius: 6px">./data</code> folder. Copy it while the app is stopped.</p>
+</section>
+
+<div style="border-top: 1px solid #E7E5E0; padding-top: 24px; display: flex; flex-wrap: wrap; gap: 16px; justify-content: space-between; font-size: 15px">
+<a href="landing.dc.html#faq">Read the FAQ</a>
+<a href="landing-roadmap.dc.html">What's coming next →</a>
+</div>
+</main>
+</div>
+
+<footer style="border-top: 1px solid #E7E5E0; background: #FFFFFF">
+<div style="max-width: 1200px; margin: 0 auto; padding: 28px 24px; display: flex; flex-wrap: wrap; gap: 20px; align-items: center; font-size: 14px; color: #6B6A72">
+<span style="flex-grow: 1">© [YEAR] [YOUR NAME] · Backup Atlas</span>
+<a href="landing-install-guide.dc.html" style="color: #6B6A72">Install guide</a>
+<a href="landing-roadmap.dc.html" style="color: #6B6A72">Roadmap</a>
+<a href="landing-privacy.dc.html" style="color: #6B6A72">Privacy</a>
+<a href="https://github.com/" style="color: #6B6A72">Source code</a>
+</div>
+</footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":2900}}'>
+class Component extends DCLogic {
+renderVals() {
+return {
+vars: [
+{ name: 'APP_USERNAME', req: 'Yes', what: 'The username you sign in with.' },
+{ name: 'APP_PASSWORD', req: 'Yes', what: 'Your password. Changing it signs out every session.' },
+{ name: 'SESSION_SECRET', req: 'Recommended', what: 'Signs the login cookie. Make one with openssl rand -hex 32. Without it, every restart signs you out.' },
+{ name: 'HTTPS_ONLY', req: 'No', what: 'true when the app can be reached from the internet. See Use it away from home.' },
+{ name: 'BIND', req: 'No', what: 'Set it to 127.0.0.1 when the HTTPS proxy runs on the same computer, so nobody else reaches the port.' },
+{ name: 'PROXY_ADDRESS', req: 'No', what: 'The proxy\'s IP address, when it runs on another computer or container. Use it instead of BIND.' },
+{ name: 'PORT', req: 'No', what: 'Port inside the container. Default 3000.' },
+{ name: 'DATA_DIR', req: 'No', what: 'Where the catalog lives inside the container. Default /data.' }
+]
+};
+}
+}
+</script>
+</body>
+</html>

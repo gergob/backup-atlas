@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Backup Atlas roadmap</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F6F5F2}
+a{color:#0F5F58}a:hover{color:#0F766E}
+</style>
+</helmet>
+<div style="font-family: Inter, ui-sans-serif, system-ui, sans-serif; color: #18181B; background: #F6F5F2; width: 100%; min-height: 100vh">
+
+<header style="background: #FFFFFF; border-bottom: 1px solid #E7E5E0">
+<nav style="max-width: 1200px; margin: 0 auto; padding: 14px 24px; display: flex; flex-wrap: wrap; align-items: center; gap: 20px">
+<a href="landing.dc.html" style="display: flex; align-items: center; gap: 10px; text-decoration: none; color: #18181B; flex-grow: 1">
+<img src="../../brand/backup-atlas-mark.svg" alt="" style="width: 32px; height: 32px">
+<span style="font-size: 18px; font-weight: 800; letter-spacing: -0.03em">Backup Atlas</span>
+</a>
+<a href="landing-install-guide.dc.html" style="font-size: 14px; color: #3F3E45; text-decoration: none">Install guide</a>
+<a href="landing-roadmap.dc.html" style="font-size: 14px; color: #0F5F58; font-weight: 600; text-decoration: none">Roadmap</a>
+<a href="landing.dc.html" style="font-size: 14px; color: #3F3E45; text-decoration: none">Home</a>
+</nav>
+</header>
+
+<main style="max-width: 760px; margin: 0 auto; padding: 56px 24px 96px; display: flex; flex-direction: column; gap: 40px; font-size: 16px; line-height: 1.6; color: #3F3E45">
+<div>
+<h1 style="margin: 0; font-size: 44px; line-height: 1.1; font-weight: 800; letter-spacing: -0.03em; color: #18181B">Roadmap</h1>
+<p style="margin: 14px 0 0; font-size: 18px">Backup Atlas does its whole job today: catalog, search, backup copies and backup planning. Here's what comes next, and what's done.</p>
+</div>
+<section>
+<h2 style="margin: 0 0 12px; font-size: 24px; font-weight: 700; letter-spacing: -0.02em; color: #18181B">Coming up</h2>
+<ul style="margin: 0; padding: 0; list-style: none"><li style="display: flex; gap: 16px; padding: 16px 0; border-bottom: 1px solid #EFEDE8"><span style="flex: none; width: 64px; text-align: center; font-size: 12px; font-weight: 700; background: #FDE68A; color: #5C4300; padding: 3px 0; border-radius: 999px; align-self: flex-start">Next</span><div><div style="font-weight: 600; color: #18181B">Ready-made Docker image</div><div style="font-size: 15px">Install without building from source.</div></div></li><li style="display: flex; gap: 16px; padding: 16px 0; border-bottom: 1px solid #EFEDE8"><span style="flex: none; width: 64px; text-align: center; font-size: 12px; font-weight: 700; background: #E6F2F0; color: #0F5F58; padding: 3px 0; border-radius: 999px; align-self: flex-start">Planned</span><div><div style="font-weight: 600; color: #18181B">Several teams on one server</div><div style="font-size: 15px">Separate catalogs, plans and users for each team or company, kept apart on one installation.</div></div></li><li style="display: flex; gap: 16px; padding: 16px 0; border-bottom: 1px solid #EFEDE8"><span style="flex: none; width: 64px; text-align: center; font-size: 12px; font-weight: 700; background: #E6F2F0; color: #0F5F58; padding: 3px 0; border-radius: 999px; align-self: flex-start">Planned</span><div><div style="font-weight: 600; color: #18181B">Single sign-on</div><div style="font-size: 15px">Sign in with your company account (OpenID Connect, such as Microsoft Entra ID, Google Workspace or Authentik) instead of one shared password.</div></div></li><li style="display: flex; gap: 16px; padding: 16px 0; border-bottom: 1px solid #EFEDE8"><span style="flex: none; width: 64px; text-align: center; font-size: 12px; font-weight: 700; background: #E6F2F0; color: #0F5F58; padding: 3px 0; border-radius: 999px; align-self: flex-start">Planned</span><div><div style="font-weight: 600; color: #18181B">Google Drive and OneDrive</div><div style="font-size: 15px">Scan your cloud drives and search them next to your discs and NAS, and count them as a copy in your 3-2-1 picture.</div></div></li><li style="display: flex; gap: 16px; padding: 16px 0; border-bottom: 1px solid #EFEDE8"><span style="flex: none; width: 64px; text-align: center; font-size: 12px; font-weight: 700; background: #E6F2F0; color: #0F5F58; padding: 3px 0; border-radius: 999px; align-self: flex-start">Planned</span><div><div style="font-weight: 600; color: #18181B">Email and webhook alerts</div><div style="font-size: 15px">Hear about it when files have waited too long for a backup, or new folders are in no backup set.</div></div></li><li style="display: flex; gap: 16px; padding: 16px 0; border-bottom: 1px solid #EFEDE8"><span style="flex: none; width: 64px; text-align: center; font-size: 12px; font-weight: 700; background: #E6F2F0; color: #0F5F58; padding: 3px 0; border-radius: 999px; align-self: flex-start">Planned</span><div><div style="font-weight: 600; color: #18181B">Verify a disc</div><div style="font-size: 15px">Scan a disc again and compare it with its first scan, to catch files that went missing or unreadable.</div></div></li><li style="display: flex; gap: 16px; padding: 16px 0; border-bottom: 1px solid #EFEDE8"><span style="flex: none; width: 64px; text-align: center; font-size: 12px; font-weight: 700; background: #E6F2F0; color: #0F5F58; padding: 3px 0; border-radius: 999px; align-self: flex-start">Planned</span><div><div style="font-weight: 600; color: #18181B">Command-line scanner</div><div style="font-size: 15px">Scan huge shares, and folders the browser can't open, from a terminal on any computer.</div></div></li></ul>
+</section>
+<section>
+<h2 style="margin: 0 0 12px; font-size: 24px; font-weight: 700; letter-spacing: -0.02em; color: #18181B">Done</h2>
+<ul style="margin: 0; padding: 0; list-style: none"><li style="display: flex; gap: 16px; padding: 16px 0; border-bottom: 1px solid #EFEDE8"><span style="flex: none; width: 64px; text-align: center; font-size: 12px; font-weight: 700; background: #E6F2F0; color: #0F5F58; padding: 3px 0; border-radius: 999px; align-self: flex-start">Done</span><div><div style="font-weight: 600; color: #18181B">Scan and catalog</div><div style="font-size: 15px">Add a Blu-ray or folder; its file tree is saved.</div></div></li><li style="display: flex; gap: 16px; padding: 16px 0; border-bottom: 1px solid #EFEDE8"><span style="flex: none; width: 64px; text-align: center; font-size: 12px; font-weight: 700; background: #E6F2F0; color: #0F5F58; padding: 3px 0; border-radius: 999px; align-self: flex-start">Done</span><div><div style="font-weight: 600; color: #18181B">Browse and search</div><div style="font-size: 15px">Folder tree, file table and search across every disc.</div></div></li><li style="display: flex; gap: 16px; padding: 16px 0; border-bottom: 1px solid #EFEDE8"><span style="flex: none; width: 64px; text-align: center; font-size: 12px; font-weight: 700; background: #E6F2F0; color: #0F5F58; padding: 3px 0; border-radius: 999px; align-self: flex-start">Done</span><div><div style="font-weight: 600; color: #18181B">Home server setup</div><div style="font-size: 15px">One Docker container with a login.</div></div></li><li style="display: flex; gap: 16px; padding: 16px 0; border-bottom: 1px solid #EFEDE8"><span style="flex: none; width: 64px; text-align: center; font-size: 12px; font-weight: 700; background: #E6F2F0; color: #0F5F58; padding: 3px 0; border-radius: 999px; align-self: flex-start">Done</span><div><div style="font-weight: 600; color: #18181B">File details and ZIP contents</div><div style="font-size: 15px">Photo, video and music details; files inside ZIP archives.</div></div></li><li style="display: flex; gap: 16px; padding: 16px 0; border-bottom: 1px solid #EFEDE8"><span style="flex: none; width: 64px; text-align: center; font-size: 12px; font-weight: 700; background: #E6F2F0; color: #0F5F58; padding: 3px 0; border-radius: 999px; align-self: flex-start">Done</span><div><div style="font-weight: 600; color: #18181B">Catalog tools</div><div style="font-size: 15px">Backup copies, photo previews, search filters, saved searches, catalog backup, CSV export and import.</div></div></li><li style="display: flex; gap: 16px; padding: 16px 0; border-bottom: 1px solid #EFEDE8"><span style="flex: none; width: 64px; text-align: center; font-size: 12px; font-weight: 700; background: #E6F2F0; color: #0F5F58; padding: 3px 0; border-radius: 999px; align-self: flex-start">Done</span><div><div style="font-weight: 600; color: #18181B">Music and NAS folders</div><div style="font-size: 15px">Folder sources, tracklists, the album shelf and album covers.</div></div></li><li style="display: flex; gap: 16px; padding: 16px 0; border-bottom: 1px solid #EFEDE8"><span style="flex: none; width: 64px; text-align: center; font-size: 12px; font-weight: 700; background: #E6F2F0; color: #0F5F58; padding: 3px 0; border-radius: 999px; align-self: flex-start">Done</span><div><div style="font-weight: 600; color: #18181B">Backup planning</div><div style="font-size: 15px">Rescan a source in place, backup plans and sets, suggested discs for any media, disc labels and the backup status page.</div></div></li><li style="display: flex; gap: 16px; padding: 16px 0; border-bottom: 1px solid #EFEDE8"><span style="flex: none; width: 64px; text-align: center; font-size: 12px; font-weight: 700; background: #E6F2F0; color: #0F5F58; padding: 3px 0; border-radius: 999px; align-self: flex-start">Done</span><div><div style="font-weight: 600; color: #18181B">Phone layout</div><div style="font-size: 15px">Bottom tabs, two-line rows and bottom sheets, for checking which disc holds a file at the shelf.</div></div></li><li style="display: flex; gap: 16px; padding: 16px 0; border-bottom: 1px solid #EFEDE8"><span style="flex: none; width: 64px; text-align: center; font-size: 12px; font-weight: 700; background: #E6F2F0; color: #0F5F58; padding: 3px 0; border-radius: 999px; align-self: flex-start">Done</span><div><div style="font-weight: 600; color: #18181B">Ready for the internet</div><div style="font-size: 15px">An HTTPS-only mode, login limits per address and a security log, for a catalog behind a reverse proxy.</div></div></li></ul>
+</section>
+<div style="background: #FFFFFF; border: 1px solid #E7E5E0; border-radius: 14px; padding: 24px; display: flex; flex-wrap: wrap; gap: 16px; align-items: center">
+<p style="margin: 0; flex: 1 1 300px">Missing something you need? Ideas and bug reports help decide what comes next.</p>
+<a href="mailto:[YOUR EMAIL]" style="background: #0F766E; color: #FFFFFF; text-decoration: none; font-weight: 600; font-size: 15px; padding: 0 18px; min-height: 44px; border-radius: 10px; display: inline-flex; align-items: center">Send an idea</a>
+</div>
+</main>
+<footer style="border-top: 1px solid #E7E5E0; background: #FFFFFF">
+<div style="max-width: 1200px; margin: 0 auto; padding: 28px 24px; display: flex; flex-wrap: wrap; gap: 20px; align-items: center; font-size: 14px; color: #6B6A72">
+<span style="flex-grow: 1">© [YEAR] [YOUR NAME] · Backup Atlas</span>
+<a href="landing-install-guide.dc.html" style="color: #6B6A72">Install guide</a>
+<a href="landing-roadmap.dc.html" style="color: #6B6A72">Roadmap</a>
+<a href="landing-privacy.dc.html" style="color: #6B6A72">Privacy</a>
+<a href="https://github.com/" style="color: #6B6A72">Source code</a>
+</div>
+</footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1700}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>

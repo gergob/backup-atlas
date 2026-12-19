@@ -1,0 +1,143 @@
+# Pushing the tag v<version> makes a release: the checks, then the image for Intel/AMD and ARM, each built on its own
+# kind of computer and tried with scripts/image/check.mjs, then uploaded to GitHub's registry under one version.
+# The same rules as scripts/image/release.sh (README, "Make a release"): the tag matches server/package.json, a version
+# that is already in the registry is never replaced, and "latest" is only the newest release that isn't a trial.
+name: Release
+
+on:
+  push:
+    tags: ['v*']
+
+permissions: {}
+
+# One release at a time, and never cancelled halfway.
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+env:
+  IMAGE: ghcr.io/${{ github.repository_owner }}/backup-atlas
+
+jobs:
+  checks:
+    name: Checks
+    uses: ./.github/workflows/ci.yml
+    permissions:
+      contents: read
+
+  prepare:
+    name: Version
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+      packages: read
+    outputs:
+      version: ${{ steps.version.outputs.version }}
+      latest: ${{ steps.latest.outputs.latest }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0 # every tag, to know which release is the newest
+          persist-credentials: false
+      - name: The tag matches server/package.json
+        id: version
+        run: |
+          version="$(node -p 'require("./server/package.json").version')"
+          if [[ "$GITHUB_REF_NAME" != "v$version" ]]; then
+            echo "::error::The tag is $GITHUB_REF_NAME but server/package.json says $version"
+            exit 1
+          fi
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+      - uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - name: The version isn't in the registry yet
+        env:
+          VERSION: ${{ steps.version.outputs.version }}
+        run: |
+          if answer="$(docker buildx imagetools inspect "$IMAGE:$VERSION" 2>&1)"; then
+            echo "::error::$IMAGE:$VERSION is already in the registry: raise the version"
+            exit 1
+          fi
+          case "$answer" in
+            # "denied" too: before the first release the package doesn't exist, and GitHub's registry answers that way.
+            *"not found"* | *"manifest unknown"* | *"name unknown"* | *denied*) echo "$VERSION is new" ;;
+            *) echo "::error::Can't ask the registry whether $IMAGE:$VERSION exists: $answer"; exit 1 ;;
+          esac
+      - name: Is it the newest release?
+        id: latest
+        # "latest" is the newest release: not a trial such as 2.0.0-beta.1, nor a fix for an older version.
+        run: |
+          newest="$(git tag -l 'v*' | grep -v -- - | sort -V | tail -n 1 || true)"
+          echo "latest=$([[ "$newest" == "$GITHUB_REF_NAME" ]] && echo true || echo false)" >> "$GITHUB_OUTPUT"
+          echo "The newest release is ${newest:-none}"
+
+  build:
+    name: Image (${{ matrix.arch }})
+    needs: [checks, prepare]
+    strategy:
+      matrix:
+        include:
+          - arch: amd64
+            runner: ubuntu-24.04
+          - arch: arm64
+            runner: ubuntu-24.04-arm # ARM itself, not emulated: better-sqlite3 compiles from source there
+    runs-on: ${{ matrix.runner }}
+    permissions:
+      contents: read
+      packages: write
+    env:
+      VERSION: ${{ needs.prepare.outputs.version }}
+      PLATFORM: linux/${{ matrix.arch }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 22
+      - name: Build
+        # --pull: the newest Node and Debian fixes. No provenance: it would hold details of the build machine.
+        run: |
+          docker buildx build --pull --provenance=false --platform "$PLATFORM" \
+            --label "org.opencontainers.image.version=$VERSION" \
+            --label "org.opencontainers.image.revision=$GITHUB_SHA" \
+            --label "org.opencontainers.image.source=$GITHUB_SERVER_URL/$GITHUB_REPOSITORY" \
+            -t "backup-atlas:$VERSION" --load .
+      - name: Try it the way the install guide says
+        run: node scripts/image/check.mjs "backup-atlas:$VERSION" "$PLATFORM"
+      - uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - name: Upload exactly what was tried
+        run: |
+          docker tag "backup-atlas:$VERSION" "$IMAGE:$VERSION-${{ matrix.arch }}"
+          docker push "$IMAGE:$VERSION-${{ matrix.arch }}"
+
+  publish:
+    name: Publish
+    needs: [prepare, build]
+    runs-on: ubuntu-24.04
+    permissions:
+      packages: write
+    env:
+      VERSION: ${{ needs.prepare.outputs.version }}
+    steps:
+      - uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - name: Both under one version
+        run: docker buildx imagetools create -t "$IMAGE:$VERSION" "$IMAGE:$VERSION-amd64" "$IMAGE:$VERSION-arm64"
+      - name: Also as latest
+        if: needs.prepare.outputs.latest == 'true'
+        run: docker buildx imagetools create -t "$IMAGE:latest" "$IMAGE:$VERSION"
+      - name: Summary
+        run: |
+          echo "Released \`$IMAGE:$VERSION\` for Intel/AMD and ARM." >> "$GITHUB_STEP_SUMMARY"
+          if [[ "${{ needs.prepare.outputs.latest }}" == true ]]; then echo "Also as \`latest\`." >> "$GITHUB_STEP_SUMMARY"; fi

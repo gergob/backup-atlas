@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Backup Atlas landing page on a phone</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F6F5F2}
+a{color:#0F5F58}a:hover{color:#0F766E}
+</style>
+</helmet>
+<div style="width: 390px; font-family: Inter, ui-sans-serif, system-ui, sans-serif; color: #18181B; background: #F6F5F2">
+
+<header style="background: #FFFFFF; border-bottom: 1px solid #E7E5E0; padding: 10px 20px; display: flex; align-items: center; gap: 10px">
+<a href="#m-top" style="display: flex; align-items: center; gap: 8px; text-decoration: none; color: #18181B; flex-grow: 1">
+<img src="../../brand/backup-atlas-mark.svg" alt="" style="width: 28px; height: 28px">
+<span style="font-size: 17px; font-weight: 800; letter-spacing: -0.03em">Backup Atlas</span>
+</a>
+<a href="#m-install" style="background: {{accent}}; color: #FFFFFF; text-decoration: none; font-size: 14px; font-weight: 600; padding: 0 14px; border-radius: 10px; min-height: 44px; display: inline-flex; align-items: center">Install</a>
+</header>
+
+<section id="m-top" style="padding: 32px 20px 0">
+<p style="display: inline-flex; align-items: center; gap: 8px; margin: 0 0 18px; font-size: 12px; font-weight: 500; color: #0F5F58; background: #E6F2F0; padding: 5px 12px; border-radius: 999px">Self-hosted with Docker · your catalog stays on your server</p>
+<h1 style="margin: 0; font-size: 38px; line-height: 1.08; font-weight: 800; letter-spacing: -0.035em">Search your backups. <span style="background: #FDE68A; padding: 0 6px; border-radius: 8px; box-decoration-break: clone; -webkit-box-decoration-break: clone">Plan the next one.</span></h1>
+<p style="margin: 18px 0 0; font-size: 17px; line-height: 1.55; color: #4A4950">Blu-rays, flash drives, external drives, NAS folders: scan each one once, then search them all without plugging them in. See which files have only one copy, and plan what goes on your next backup.</p>
+<div style="display: flex; flex-direction: column; gap: 10px; margin-top: 24px">
+<a href="#m-install" style="background: {{accent}}; color: #FFFFFF; text-decoration: none; font-size: 16px; font-weight: 600; border-radius: 10px; min-height: 50px; display: flex; align-items: center; justify-content: center">Install with Docker</a>
+<a href="#m-safety" style="background: #FFFFFF; color: #18181B; text-decoration: none; font-size: 16px; font-weight: 600; border-radius: 10px; border: 1px solid #D9D6CF; min-height: 50px; display: flex; align-items: center; justify-content: center">How it keeps your data safe</a>
+</div>
+<div style="margin: 36px auto 0; width: 236px; background: #18181B; border-radius: 34px; padding: 8px; box-shadow: 0 30px 50px -24px rgba(24,24,27,0.45)">
+<img src="../screens/phone-grid.png" alt="A folder of photo previews from a disc that is not in the drive" style="width: 100%; display: block; border-radius: 27px">
+</div>
+</section>
+
+<section style="padding: 64px 20px 0">
+<p style="margin: 0; font-size: 12px; font-weight: 600; letter-spacing: 0.08em; color: #0F5F58">HOW IT WORKS</p>
+<h2 style="margin: 8px 0 20px; font-size: 28px; font-weight: 700; letter-spacing: -0.03em">Scan once. Search and plan from there.</h2>
+<div style="display: flex; flex-direction: column; gap: 12px">
+<sc-for list="{{steps}}" as="s" hint-placeholder-count="3">
+<div style="background: #FFFFFF; border: 1px solid #E7E5E0; border-radius: 14px; padding: 18px; display: flex; gap: 14px">
+<div style="flex: none; width: 32px; height: 32px; border-radius: 8px; background: #E6F2F0; color: #0F5F58; display: flex; align-items: center; justify-content: center; font-family: 'JetBrains Mono', monospace; font-weight: 500; font-size: 14px">{{s.n}}</div>
+<div>
+<h3 style="margin: 4px 0 6px; font-size: 17px; font-weight: 700">{{s.title}}</h3>
+<p style="margin: 0; font-size: 15px; line-height: 1.55; color: #4A4950">{{s.body}}</p>
+</div>
+</div>
+</sc-for>
+</div>
+</section>
+
+<section style="padding: 64px 20px 0">
+<p style="margin: 0; font-size: 12px; font-weight: 600; letter-spacing: 0.08em; color: #0F5F58">FEATURES</p>
+<h2 style="margin: 8px 0 20px; font-size: 28px; line-height: 1.15; font-weight: 700; letter-spacing: -0.03em">A map of your backups, not just a list of names.</h2>
+<div style="display: flex; flex-direction: column; gap: 16px">
+<sc-for list="{{features}}" as="f" hint-placeholder-count="3">
+<div style="background: #FFFFFF; border: 1px solid #E7E5E0; border-radius: 16px; overflow: hidden">
+<div style="background: #E6F2F0; padding: 24px 0 0; display: flex; justify-content: center">
+<div style="width: 210px; height: 230px; overflow: hidden; background: #18181B; border-radius: 30px 30px 0 0; padding: 7px 7px 0; box-sizing: border-box">
+<img src="{{f.src}}" alt="{{f.alt}}" style="width: 100%; height: 100%; object-fit: cover; object-position: {{f.pos}}; display: block; border-radius: 24px 24px 0 0">
+</div>
+</div>
+<div style="padding: 18px 20px 22px">
+<h3 style="margin: 0 0 6px; font-size: 18px; font-weight: 700">{{f.title}}</h3>
+<p style="margin: 0; font-size: 15px; line-height: 1.55; color: #4A4950">{{f.body}}</p>
+</div>
+</div>
+</sc-for>
+</div>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 16px">
+<sc-for list="{{small}}" as="m" hint-placeholder-count="8">
+<div style="background: #FFFFFF; border: 1px solid #E7E5E0; border-radius: 12px; padding: 14px">
+<h3 style="margin: 0 0 4px; font-size: 14px; font-weight: 700">{{m.title}}</h3>
+<p style="margin: 0; font-size: 13px; line-height: 1.45; color: #4A4950">{{m.body}}</p>
+</div>
+</sc-for>
+</div>
+</section>
+
+<section id="m-planning" style="padding: 64px 20px 0">
+<p style="margin: 0; font-size: 12px; font-weight: 600; letter-spacing: 0.08em; color: #0F5F58">BACKUP PLANNING</p>
+<h2 style="margin: 8px 0 12px; font-size: 28px; line-height: 1.15; font-weight: 700; letter-spacing: -0.03em">Plan your offsite copy, one disc or drive at a time.</h2>
+<p style="margin: 0 0 20px; font-size: 16px; line-height: 1.55; color: #4A4950">Backup Atlas knows what is on your NAS and on every disc, so it tells you what isn't offsite yet and what to copy next.</p>
+<div style="background: #E6F2F0; border-radius: 16px; padding: 20px 0 0 20px; height: 260px; box-sizing: border-box; overflow: hidden; margin-bottom: 24px">
+<img src="../../../site/img/feature-backup-plan.webp" alt="The backup status page: how much of a NAS share is safe offsite, set by set" style="width: 190%; max-width: none; display: block; border-radius: 10px 0 0 0">
+</div>
+<ol style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 18px">
+<li style="display: flex; gap: 14px"><span style="flex: none; width: 32px; height: 32px; border-radius: 9px; background: #E6F2F0; color: #0F5F58; display: flex; align-items: center; justify-content: center; font-family: 'JetBrains Mono', monospace; font-size: 14px; font-weight: 500">1</span><div><h3 style="margin: 3px 0 4px; font-size: 16px; font-weight: 700">Make a plan</h3><p style="margin: 0; font-size: 15px; line-height: 1.5; color: #4A4950">Pick the NAS share and your media. Rules group its folders into backup sets: one per project, one per person, the ebooks.</p></div></li>
+<li style="display: flex; gap: 14px"><span style="flex: none; width: 32px; height: 32px; border-radius: 9px; background: #E6F2F0; color: #0F5F58; display: flex; align-items: center; justify-content: center; font-family: 'JetBrains Mono', monospace; font-size: 14px; font-weight: 500">2</span><div><h3 style="margin: 3px 0 4px; font-size: 16px; font-weight: 700">Compare media</h3><p style="margin: 0; font-size: 15px; line-height: 1.5; color: #4A4950">See how many discs the rest would take on BD-R 25, M-DISC 50, BD-XL 100 or 256 GB flash drives, before you buy any.</p></div></li>
+<li style="display: flex; gap: 14px"><span style="flex: none; width: 32px; height: 32px; border-radius: 9px; background: #E6F2F0; color: #0F5F58; display: flex; align-items: center; justify-content: center; font-family: 'JetBrains Mono', monospace; font-size: 14px; font-weight: 500">3</span><div><h3 style="margin: 3px 0 4px; font-size: 16px; font-weight: 700">Fill the suggested disc or drive</h3><p style="margin: 0; font-size: 15px; line-height: 1.5; color: #4A4950">Each one lists its folders and files, with a CSV of the paths on your computer and a label to print. Copy them with the tool you already use: burn a Blu-ray or fill a flash drive.</p></div></li>
+<li style="display: flex; gap: 14px"><span style="flex: none; width: 32px; height: 32px; border-radius: 9px; background: #E6F2F0; color: #0F5F58; display: flex; align-items: center; justify-content: center; font-family: 'JetBrains Mono', monospace; font-size: 14px; font-weight: 500">4</span><div><h3 style="margin: 3px 0 4px; font-size: 16px; font-weight: 700">Scan it, see what is safe</h3><p style="margin: 0; font-size: 15px; line-height: 1.5; color: #4A4950">Scan the new disc or drive and add it to the plan. Backup status shows what is offsite, what is copied but not offsite yet, and what is waiting.</p></div></li>
+</ol>
+<div style="margin-top: 24px; display: flex; gap: 12px; align-items: flex-start; background: #E6F2F0; border: 1px solid #B9DCD7; border-radius: 14px; padding: 16px"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#0F5F58" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6l8-3z"></path><path d="M9 12l2 2 4-4"></path></svg><p style="margin: 0; font-size: 15px; line-height: 1.5; color: #0F3F3B"><strong style="color: #0F5F58">Backup Atlas never copies, zips or burns your files.</strong> You make the copy with your own tool, and the plan follows what you really did.</p></div>
+</section>
+
+<section id="m-safety" style="padding: 64px 20px 0">
+<div style="background: #1F1E1C; color: #F6F5F2; border-radius: 18px; padding: 28px 22px">
+<p style="margin: 0; font-size: 12px; font-weight: 600; letter-spacing: 0.08em; color: #FDE68A">DATA SAFETY</p>
+<h2 style="margin: 8px 0 12px; font-size: 26px; line-height: 1.2; font-weight: 700; letter-spacing: -0.03em">Built for the 3-2-1 rule.</h2>
+<p style="margin: 0 0 20px; font-size: 15px; line-height: 1.6; color: #C9C7C1">Three copies of your data, on two kinds of media, one of them offsite. Backup Atlas shows where every copy lives and which files are still missing one, without ever touching the files themselves.</p>
+<div style="display: flex; flex-direction: column; gap: 16px">
+<sc-for list="{{safety}}" as="x" hint-placeholder-count="6">
+<div style="border-top: 1px solid #3A3936; padding-top: 14px">
+<h3 style="margin: 0 0 4px; font-size: 16px; font-weight: 700; color: #F6F5F2">{{x.title}}</h3>
+<p style="margin: 0; font-size: 14px; line-height: 1.55; color: #C9C7C1">{{x.body}}</p>
+</div>
+</sc-for>
+</div>
+</div>
+</section>
+
+<section id="m-install" style="padding: 64px 20px 0">
+<p style="margin: 0; font-size: 12px; font-weight: 600; letter-spacing: 0.08em; color: #0F5F58">INSTALL</p>
+<h2 style="margin: 8px 0 12px; font-size: 28px; font-weight: 700; letter-spacing: -0.03em">Up and running with Docker.</h2>
+<p style="margin: 0 0 16px; font-size: 16px; line-height: 1.55; color: #4A4950">One container, one SQLite file. Runs on a home server, a NAS with Docker support or a spare PC.</p>
+<p style="margin: 0 0 20px; font-size: 14px; line-height: 1.5; color: #5C4300; background: #FEF3C7; border: 1px solid #FDE68A; border-radius: 10px; padding: 12px 14px">Back up your ./data folder before each update. The database is upgraded automatically when a new version starts.</p>
+<ol style="margin: 0 0 20px; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 14px">
+<sc-for list="{{install}}" as="i" hint-placeholder-count="3">
+<li style="display: flex; gap: 12px; font-size: 15px; line-height: 1.5; color: #3F3E45"><span style="flex: none; width: 26px; height: 26px; border-radius: 7px; background: #E6F2F0; color: #0F5F58; display: flex; align-items: center; justify-content: center; font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 500">{{i.n}}</span><span>{{i.text}}</span></li>
+</sc-for>
+</ol>
+<div style="background: #141413; border-radius: 12px; padding: 18px; font-family: 'JetBrains Mono', monospace; font-size: 12px; line-height: 1.7; color: #F6F5F2; overflow-x: auto">
+<div style="color: #8F8D86"># docker-compose.yml</div>
+<div style="white-space: pre">services:
+  backup-atlas:
+    image: [YOUR REGISTRY]/backup-atlas
+    restart: unless-stopped
+    ports: ["3000:3000"]
+    environment:
+      APP_USERNAME: you
+      APP_PASSWORD: [PASSWORD]
+      SESSION_SECRET: [RANDOM STRING]
+    volumes: ["./data:/data"]</div>
+<div style="margin-top: 12px; color: #FDE68A">$ docker compose up -d</div>
+</div>
+<a href="landing-install-guide.dc.html" style="display: flex; align-items: center; justify-content: center; margin-top: 16px; min-height: 48px; border: 1px solid #D9D6CF; border-radius: 10px; background: #FFFFFF; font-size: 15px; font-weight: 600; text-decoration: none">Read the full install guide</a>
+</section>
+
+<section style="padding: 64px 20px 0">
+<h2 style="margin: 0 0 18px; font-size: 28px; font-weight: 700; letter-spacing: -0.03em">Questions</h2>
+<div style="display: flex; flex-direction: column; gap: 10px">
+<sc-for list="{{faq}}" as="q" hint-placeholder-count="6">
+<details style="background: #FFFFFF; border: 1px solid #E7E5E0; border-radius: 12px; padding: 16px 18px">
+<summary style="font-size: 16px; font-weight: 600; cursor: pointer">{{q.q}}</summary>
+<p style="margin: 10px 0 0; font-size: 15px; line-height: 1.55; color: #4A4950">{{q.a}}</p>
+</details>
+</sc-for>
+</div>
+<p style="margin: 18px 0 0; font-size: 15px; color: #4A4950">Still wondering? See the <a href="landing-install-guide.dc.html">install guide</a> and the <a href="landing-roadmap.dc.html">roadmap</a>, or write to <a href="mailto:[YOUR EMAIL]">[YOUR EMAIL]</a>.</p>
+</section>
+
+<footer style="margin-top: 64px; border-top: 1px solid #E7E5E0; background: #FFFFFF; padding: 24px 20px 32px; display: flex; flex-direction: column; gap: 16px; font-size: 14px; color: #6B6A72">
+<div style="display: flex; align-items: center; gap: 8px"><img src="../../brand/backup-atlas-mark.svg" alt="" style="width: 24px; height: 24px"><span style="font-weight: 800; letter-spacing: -0.03em; color: #18181B">Backup Atlas</span><span>· a map of your backups</span></div>
+<div style="display: flex; flex-wrap: wrap; gap: 16px 20px"><a href="landing-install-guide.dc.html" style="color: #6B6A72">Install guide</a><a href="landing-roadmap.dc.html" style="color: #6B6A72">Roadmap</a><a href="landing-privacy.dc.html" style="color: #6B6A72">Privacy</a><a href="https://github.com/" style="color: #6B6A72">Source</a></div>
+</footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#0F766E","options":["#0F766E","#0F5F58","#18181B"]},"$preview":{"width":390,"height":7800}}'>
+class Component extends DCLogic {
+renderVals() {
+return {
+accent: this.props.accent ?? '#0F766E',
+steps: [
+{ n: '1', title: 'Scan a disc, drive or share', body: 'Your browser reads names, sizes, dates, photo details and music tags, even inside ZIP files. Then put it back on the shelf.' },
+{ n: '2', title: 'Search everything at once', body: 'Type part of a name, filter by kind, date, camera or size, and see which disc or drive to fetch.' },
+{ n: '3', title: 'Plan the next backup', body: 'See what has only one copy or none offsite, and what should go on the next disc or drive.' }
+],
+features: [
+{ title: "See what's backed up twice, and what isn't", body: 'Files that live on two or more discs are listed together, so you know which ones have only a single copy left.', src: '../screens/phone-copies.png', pos: 'top', alt: 'Files that are on several discs' },
+{ title: 'Find photos by date and camera', body: 'Previews, the date taken and the camera are saved while you scan, so you can browse the matches with every disc still in its case.', src: '../screens/phone-filters.png', pos: 'bottom', alt: 'Filtering photos by the year they were taken' },
+{ title: 'Your music, as albums', body: 'Album folders show as tracklists with covers, format and quality, read from the tags of MP3, FLAC, M4A, Ogg and WAV files.', src: '../screens/phone-shelf.png', pos: 'top', alt: 'Albums on a music disc' }
+],
+small: [
+{ title: 'Inside ZIP files', body: 'Archive contents are searchable too.' },
+{ title: 'NAS folders', body: 'Shares and drives next to your discs.' },
+{ title: 'Rescan in place', body: 'Notes and previews stay.' },
+{ title: 'Saved searches', body: 'Your usual filters, one tap away.' },
+{ title: 'Capacity at a glance', body: 'How full each Blu-ray is.' },
+{ title: 'Export and backup', body: 'The whole catalog, or CSV.' },
+{ title: 'On your phone', body: 'Check at the shelf.' },
+{ title: 'Light and dark', body: 'Follows your system.' }
+],
+safety: [
+{ title: 'Read-only, always', body: 'The scan only reads names, sizes and small slices for photo and music details. Nothing on a disc or drive is ever changed, and Backup Atlas never copies or writes your files.' },
+{ title: 'Count every copy', body: 'Backup copies lists the files on two or more discs or drives, so the ones with a single copy stand out.' },
+{ title: 'Know what is offsite', body: 'Backup status shows, set by set, what is safe offsite, what is copied but still here, and what is not backed up yet.' },
+{ title: 'Any media you like', body: 'Blu-ray, M-DISC, flash drives, external drives or a NAS share: mix them to get your two kinds of media.' },
+{ title: 'Stays on your network', body: 'No account, no cloud, no tracking. The catalog is one SQLite file on your server, behind your own login.' },
+{ title: 'Back up the map too', body: 'Save the whole catalog to one file, restore it on another machine, or export it to CSV.' }
+],
+install: [
+{ n: '1', text: 'Save the compose file on your server and set a username, password and session secret.' },
+{ n: '2', text: 'Start it with docker compose up -d. The catalog lives in ./data.' },
+{ n: '3', text: 'Open it in your browser and add your first disc or NAS folder.' }
+],
+faq: [
+{ q: 'Is Backup Atlas ready to use?', a: 'Yes. Scanning, search, previews, backup copies, backup planning, backup status and catalog backups all work today, on desktop and phone, and new versions keep coming. Back up your catalog before each update.' },
+{ q: 'Does Backup Atlas copy my files?', a: 'No. It catalogs them and plans your backups: it reads names, sizes and small slices for details, and keeps only that catalog plus small previews. You make the copies with the tool you already use, and it keeps track of what is where.' },
+{ q: 'What do I need to run it?', a: 'Any machine that runs Docker: a home server, a NAS with Docker support or a spare PC.' },
+{ q: 'Can it handle a big NAS share?', a: 'Yes. A scan is sent to your server in parts, so a share of tens of terabytes fits. When the share changes, rescan it in place instead of adding it again.' },
+{ q: 'Do I have to use Blu-rays?', a: 'No. Anything your computer mounts as a folder can be scanned: DVDs, CDs, USB and external drives, NAS shares. A backup plan can aim at BD-R, M-DISC, BD-XL or flash drives, and discs get a capacity bar.' },
+{ q: 'Can I get my catalog out again?', a: 'Yes. Back up the whole catalog to one file and restore it, or export every file to CSV.' }
+]
+};
+}
+}
+</script>
+</body>
+</html>

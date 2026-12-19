@@ -1,0 +1,256 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  --radius: 0.625rem;
+  --background: #f6f5f2;
+  --foreground: #18181b;
+  --card: #ffffff;
+  --card-foreground: #18181b;
+  --popover: #ffffff;
+  --popover-foreground: #18181b;
+  --primary: #0f766e;
+  --primary-hover: #115e59;
+  --primary-foreground: #ffffff;
+  --secondary: #eceae5;
+  --secondary-foreground: #18181b;
+  --muted: #f3f1ec;
+  --muted-foreground: #6b6a72;
+  --accent: #efede8;
+  --accent-foreground: #18181b;
+  --destructive: #c2410c;
+  --border: #e7e5e0;
+  --divider: #efede8;
+  --row-line: #f3f1ec;
+  --input: #dad8d2;
+  --ring: #0f766e;
+  --selected: #e6f2f0;
+  --selected-foreground: #0f5f58;
+  --sidebar: #f6f5f2;
+  --highlight: #fde68a;
+  --highlight-foreground: #18181b;
+  --bar: #e7e5e0;
+  --size-bar: #8bc6be;
+}
+
+/* Same roles on a warm dark neutral ground. Text stays at 4.5:1 or better. */
+.dark {
+  --background: oklch(0.17 0.004 85);
+  --foreground: oklch(0.96 0.003 85);
+  --card: oklch(0.205 0.004 85);
+  --card-foreground: oklch(0.96 0.003 85);
+  --popover: oklch(0.225 0.004 85);
+  --popover-foreground: oklch(0.96 0.003 85);
+  --primary: oklch(0.72 0.11 182);
+  --primary-hover: oklch(0.78 0.1 182);
+  --primary-foreground: oklch(0.17 0.02 182);
+  --secondary: oklch(0.27 0.004 85);
+  --secondary-foreground: oklch(0.96 0.003 85);
+  --muted: oklch(0.24 0.004 85);
+  --muted-foreground: oklch(0.74 0.008 85);
+  --accent: oklch(0.27 0.004 85);
+  --accent-foreground: oklch(0.96 0.003 85);
+  --destructive: oklch(0.7 0.17 35);
+  --border: oklch(1 0 0 / 10%);
+  --divider: oklch(1 0 0 / 8%);
+  --row-line: oklch(1 0 0 / 6%);
+  --input: oklch(1 0 0 / 16%);
+  --ring: oklch(0.72 0.11 182);
+  --selected: oklch(0.72 0.11 182 / 18%);
+  --selected-foreground: oklch(0.86 0.08 182);
+  --sidebar: oklch(0.17 0.004 85);
+  --highlight: oklch(0.83 0.13 90);
+  --highlight-foreground: #18181b;
+  --bar: oklch(1 0 0 / 12%);
+  --size-bar: oklch(0.6 0.08 182);
+}
+
+@theme inline {
+  --font-sans: Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --color-primary-hover: var(--primary-hover);
+  --color-divider: var(--divider);
+  --color-row-line: var(--row-line);
+  --color-selected: var(--selected);
+  --color-selected-foreground: var(--selected-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-highlight: var(--highlight);
+  --color-highlight-foreground: var(--highlight-foreground);
+  --color-bar: var(--bar);
+  --color-size-bar: var(--size-bar);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    color-scheme: light;
+  }
+  html.dark {
+    color-scheme: dark;
+  }
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-size: 14px;
+  }
+}
+
+/* The inserts of a suggested disc's case (CaseInsert.tsx) are printed on their own, without the app
+   around them. A CD case's two pieces go on one portrait page, a DVD case's cover on a landscape one. */
+.print-insert {
+  display: none;
+}
+/* An inch at the top of the CD page, where many printers can't print; the inserts are centred across
+   the page. A DVD cover is 18.3 cm high, so on landscape A4 it's centred top to bottom instead. */
+@page insert-cd {
+  size: portrait;
+  margin: 1in 0 0;
+}
+@page insert-wrap {
+  size: landscape;
+  margin: 13mm 0 0;
+}
+@media print {
+  html:has(.print-insert),
+  body:has(> .print-insert) {
+    background: white;
+  }
+  body:has(> .print-insert) > *:not(.print-insert) {
+    display: none !important;
+  }
+  .print-insert {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8mm;
+    color: black;
+    print-color-adjust: exact;
+  }
+  .print-insert {
+    page: insert-cd;
+  }
+  .print-insert.print-wrap {
+    page: insert-wrap;
+  }
+  /* Cut along the outline, fold along the dashed lines. */
+  .insert-piece {
+    display: flex;
+    flex-shrink: 0;
+    overflow: hidden;
+    border: 0.25mm solid black;
+    background: white;
+  }
+  .insert-spine {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: space-between;
+    gap: 3mm;
+    overflow: hidden;
+    padding: 4mm 0;
+    border-color: black;
+    border-style: dashed;
+    writing-mode: vertical-rl;
+  }
+}
+
+/* The phone layout (docs/design/phone.md), under the width of Tailwind's `max-sm:`. Every dialog is
+   a sheet at the bottom; one with the class phone-page fills the screen and has its own top bar. */
+.no-scrollbar {
+  scrollbar-width: none;
+}
+@media (width < 40rem) {
+  /* iOS zooms in on fields with smaller text. */
+  input:not([type='checkbox'], [type='radio']),
+  textarea,
+  select {
+    font-size: 16px;
+  }
+  [data-slot='dialog-content'] {
+    --tw-enter-scale: 1;
+    --tw-exit-scale: 1;
+    --tw-enter-translate-y: 100%;
+    --tw-exit-translate-y: 100%;
+    inset: auto 0 0;
+    width: 100%;
+    max-width: none;
+    max-height: 92dvh;
+    translate: none;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    border-width: 0;
+    border-radius: 18px 18px 0 0;
+    background: var(--card);
+    /* Long names and tables shrink instead of widening the sheet. */
+    grid-template-columns: minmax(0, 1fr);
+    /* And a long one scrolls instead of squeezing its cards. */
+    grid-auto-rows: max-content;
+  }
+  [data-slot='dialog-content']:not(.p-0) {
+    padding: 28px 16px 20px;
+  }
+  [data-slot='dialog-content']:not(.phone-page)::before {
+    content: '';
+    position: absolute;
+    top: 8px;
+    left: calc(50% - 20px);
+    width: 40px;
+    height: 4px;
+    border-radius: 4px;
+    background: var(--input);
+  }
+  [data-slot='dialog-content'].phone-page {
+    inset: 0;
+    max-height: none;
+    padding: 0 12px 20px;
+    align-content: start;
+    border-radius: 0;
+    background: var(--background);
+  }
+  [data-slot='dialog-header'] {
+    text-align: left;
+  }
+  [data-slot='dialog-content'] > [data-slot='dialog-close'] {
+    top: 14px;
+    right: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+  }
+  [data-slot='dialog-content'] [data-slot='input'] {
+    height: 48px;
+    border-radius: 10px;
+  }
+  [data-slot='dialog-footer'] [data-slot='button'] {
+    height: 48px;
+    border-radius: 10px;
+    font-size: 15px;
+  }
+}

@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Concept C: track details panel</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F6F5F2}
+a{color:#0F766E}a:hover{color:#115E59}
+button{font:inherit;cursor:pointer}
+</style>
+</helmet>
+<div style="min-height: 900px; display: flex; flex-direction: column; background: #F6F5F2; color: #18181B; font-family: Inter, system-ui, sans-serif; font-size: 14px">
+
+<header style="height: 60px; box-sizing: border-box; display: flex; align-items: center; gap: 16px; padding: 0 20px; background: #FFFFFF; border-bottom: 1px solid #E7E5E0">
+  <div style="width: 260px; display: flex; align-items: center; gap: 10px; flex: none">
+    <svg width="30" height="30" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="15" fill="#0F766E"></rect><path d="M32 20C26 16 18 15 10 16V47C18 46 26 47 32 51Z" fill="#FFFFFF"></path><path d="M32 20C38 16 46 15 54 16V47C46 46 38 47 32 51Z" fill="#FFFFFF" fill-opacity="0.85"></path><path d="M32 20V51" stroke="#0F766E" stroke-width="1.4" stroke-opacity="0.5"></path><circle cx="21" cy="32" r="7.5" fill="none" stroke="#0F766E" stroke-width="1.6"></circle><circle cx="21" cy="32" r="2" fill="#0F766E"></circle><circle cx="43" cy="32" r="8" fill="#FDE68A" stroke="#D9A400" stroke-width="1.2"></circle><circle cx="43" cy="32" r="4.5" fill="none" stroke="#D9A400" stroke-width="1.2"></circle><circle cx="43" cy="32" r="2" fill="#0F766E"></circle></svg>
+    <span style="font-weight: 700; font-size: 16px; letter-spacing: -0.01em">Backup Atlas</span>
+  </div>
+  <label style="flex: 0 1 640px; height: 40px; display: flex; align-items: center; gap: 10px; padding: 0 12px; background: #F3F1EC; border: 1px solid #E7E5E0; border-radius: 10px">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#6B6A72" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+    <input type="search" aria-label="Search" placeholder="Search 5,103 files on 4 discs and 1 folder" style="flex: 1; min-width: 0; border: 0; background: transparent; font: inherit; outline: none">
+    <kbd style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #6B6A72; background: #FFFFFF; border: 1px solid #E7E5E0; border-radius: 5px; padding: 1px 6px">/</kbd>
+  </label>
+  <span style="flex: 1"></span>
+  <button style="height: 40px; padding: 0 16px; background: #0F766E; color: #FFFFFF; border: 0; border-radius: 10px; font-weight: 600; display: flex; align-items: center; gap: 6px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Add disc</button>
+  <button aria-label="Theme" style="width: 40px; height: 40px; background: #FFFFFF; border: 1px solid #E7E5E0; border-radius: 10px; display: flex; align-items: center; justify-content: center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#18181B" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
+</header>
+
+<div style="flex: 1; display: flex; flex-wrap: wrap; align-items: stretch">
+
+  <aside style="flex: 1 1 280px; max-width: 300px; min-width: 260px; box-sizing: border-box; border-right: 1px solid #E7E5E0; display: flex; flex-direction: column">
+    <div style="flex: 1; padding: 18px 12px 12px; display: flex; flex-direction: column; gap: 4px">
+      <div style="display: flex; justify-content: space-between; padding: 0 8px 6px; font-size: 12px; color: #6B6A72"><span style="font-weight: 600; letter-spacing: 0.06em">LIBRARY</span><span>5 sources · 188 GB</span></div>
+      <sc-for list="{{discs}}" as="d" hint-placeholder-count="4">
+        <div style="padding: 10px; border-radius: 12px; background: {{d.bg}}; border: 1px solid {{d.edge}}; display: flex; flex-direction: column; gap: 6px">
+          <div style="display: flex; align-items: center; gap: 10px">
+            <div style="width: 28px; height: 28px; flex: none; border-radius: 50%; background: {{d.tint}}; display: flex; align-items: center; justify-content: center"><div style="width: 10px; height: 10px; border-radius: 50%; border: 2px solid {{d.color}}"></div></div>
+            <div style="flex: 1; min-width: 0; display: flex; flex-direction: column"><span style="font-weight: 600">{{d.name}}</span><span style="font-size: 12px; color: #6B6A72">{{d.line}}</span></div>
+          </div>
+          <div style="display: {{d.bar}}; height: 4px; margin-left: 38px; border-radius: 2px; background: #E7E5E0"><div style="height: 100%; width: {{d.pct}}; border-radius: 2px; background: {{d.color}}"></div></div>
+          <sc-if value="{{d.open}}" hint-placeholder-val="{{false}}">
+            <div style="margin: 4px 0 0 30px; display: flex; flex-direction: column; gap: 1px; font-size: 13px">
+              <span style="padding: 4px 8px; border-radius: 6px; color: #3F3F46">▾ Marta Kovacs Trio</span>
+              <span style="padding: 4px 8px 4px 22px; border-radius: 6px; background: #E6F2F0; color: #0F5F58; font-weight: 600">Night Ferry</span>
+              <span style="padding: 4px 8px 4px 22px; border-radius: 6px; color: #3F3F46">Small Hours</span>
+              <span style="padding: 4px 8px; border-radius: 6px; color: #3F3F46">▸ Öböl</span>
+              <span style="padding: 4px 8px; border-radius: 6px; color: #3F3F46">▸ The Lanterns</span>
+              <span style="padding: 4px 8px; border-radius: 6px; color: #3F3F46; color: #6B6A72">11 more artists</span>
+            </div>
+          </sc-if>
+        </div>
+      </sc-for>
+      <div style="height: 1px; background: #EFEDE8; margin: 10px 8px"></div>
+      <div style="padding: 0 8px 4px; font-size: 12px; font-weight: 600; letter-spacing: 0.06em; color: #6B6A72">TOOLS</div>
+      <a href="#" style="display: flex; justify-content: space-between; align-items: center; padding: 7px 8px; border-radius: 8px; color: #18181B; text-decoration: none"><span>Backup copies</span><span style="font-size: 12px; color: #6B6A72">1 on 2+ discs</span></a>
+      <div style="height: 1px; background: #EFEDE8; margin: 10px 8px"></div>
+      <div style="padding: 0 8px 4px; font-size: 12px; font-weight: 600; letter-spacing: 0.06em; color: #6B6A72">SAVED SEARCHES</div>
+      <sc-for list="{{saved}}" as="s" hint-placeholder-count="3">
+        <a href="#" style="display: flex; justify-content: space-between; align-items: center; padding: 7px 8px; border-radius: 8px; color: #18181B; text-decoration: none"><span>{{s.name}}</span><span style="font-size: 12px; color: #6B6A72">{{s.count}}</span></a>
+      </sc-for>
+    </div>
+    <div style="margin: 0 12px 12px; padding: 10px 12px; background: #FFFFFF; border: 1px solid #E7E5E0; border-radius: 12px; display: flex; align-items: center; gap: 10px">
+      <div style="flex: 1; display: flex; flex-direction: column"><span style="font-weight: 600; font-size: 13px">Catalog · 180 KB</span><span style="font-size: 12px; color: #B45309">Never backed up</span></div>
+      <button style="height: 32px; padding: 0 12px; background: #FFFFFF; border: 1px solid #E7E5E0; border-radius: 8px; font-weight: 500">Back up</button>
+    </div>
+  </aside>
+
+  <main style="flex: 999 1 560px; min-width: 0; padding: 20px 24px; display: flex; flex-direction: column; gap: 14px">
+    <nav aria-label="Breadcrumb" style="font-size: 13px; color: #6B6A72">Library / nas-music / Marta Kovacs Trio / <span style="color: #18181B; font-weight: 500">Night Ferry</span></nav>
+    <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px">
+      <h1 style="margin: 0; flex: 1 1 200px; font-size: 26px; font-weight: 700; letter-spacing: -0.02em">Night Ferry</h1>
+      <div role="group" aria-label="View" style="display: flex; padding: 3px; background: #EFEDE8; border-radius: 10px">
+        <button style="height: 30px; padding: 0 12px; border: 0; border-radius: 8px; background: #FFFFFF; font-weight: 500; box-shadow: 0 1px 2px rgba(0,0,0,0.06)">List</button>
+        <button style="height: 30px; padding: 0 12px; border: 0; border-radius: 8px; background: transparent; color: #6B6A72">Grid</button>
+      </div>
+      <button style="height: 36px; padding: 0 14px; background: #FFFFFF; border: 1px solid #E7E5E0; border-radius: 10px; font-weight: 500">Edit folder</button>
+    </div>
+    <p style="margin: -6px 0 0; color: #6B6A72">on <b style="color: #18181B; font-weight: 600">nas-music</b> · NAS folder · scanned Dec 5, 2026 · 9 items, 312 MB</p>
+    <div style="flex: 1; display: flex; flex-direction: column; background: #FFFFFF; border: 1px solid #E7E5E0; border-radius: 14px; overflow: hidden">
+      <div style="flex: 1; overflow-x: auto">
+        <div style="min-width: 640px">
+          <div style="display: grid; grid-template-columns: minmax(0, 1fr) 64px 150px 110px 76px; column-gap: 12px; align-items: center; height: 40px; padding: 0 16px; font-size: 12px; color: #6B6A72; border-bottom: 1px solid #EFEDE8"><span style="font-weight: 600; color: #18181B">Name ↑</span><span style="text-align: right">Length</span><span>Artist</span><span>Album</span><span style="text-align: right">Size</span></div>
+          <sc-for list="{{tracks}}" as="t" hint-placeholder-count="9">
+            <div style="display: grid; grid-template-columns: minmax(0, 1fr) 64px 150px 110px 76px; column-gap: 12px; align-items: center; height: 44px; padding: 0 16px; border-bottom: 1px solid #F3F1EC; background: {{t.bg}}">
+              <span style="display: flex; align-items: center; gap: 10px; min-width: 0"><span style="width: 34px; flex: none; text-align: center; font-family: 'JetBrains Mono', monospace; font-size: 10px; font-weight: 500; padding: 4px 0; border-radius: 6px; background: #E0F2FE; color: #075985">FLAC</span><span style="font-weight: {{t.weight}}; color: {{t.ink}}; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{t.file}}</span></span>
+              <span style="text-align: right">{{t.len}}</span>
+              <span style="color: #6B6A72; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">Marta Kovacs Trio</span>
+              <span style="color: #6B6A72; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">Night Ferry</span>
+              <span style="text-align: right; white-space: nowrap">{{t.size}}</span>
+            </div>
+          </sc-for>
+        </div>
+      </div>
+      <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; padding: 10px 16px; border-top: 1px solid #EFEDE8; background: #FBFAF8; font-size: 12px; color: #6B6A72">
+        <span style="background: #E6F2F0; color: #0F5F58; font-weight: 600; border-radius: 6px; padding: 2px 8px">1 selected · 40.1 MB</span>
+        <span>9 items · 312 MB</span>
+        <span style="margin-left: auto; font-family: 'JetBrains Mono', monospace">/Marta Kovacs Trio/Night Ferry/03 - Slow Tide.flac</span>
+      </div>
+    </div>
+  </main>
+
+  <section aria-label="Track details" style="flex: 1 1 300px; max-width: 340px; box-sizing: border-box; padding: 20px; background: #FFFFFF; border-left: 1px solid #E7E5E0; display: flex; flex-direction: column; gap: 14px">
+    <div style="display: flex; gap: 14px; align-items: center">
+      <div aria-hidden="true" style="width: 72px; height: 72px; flex: none; border-radius: 12px; background: #3B5B7A; color: #FFFFFF; display: flex; align-items: flex-end; padding: 7px; box-sizing: border-box; font-weight: 700; font-size: 24px; letter-spacing: -0.03em; line-height: 1">NF</div>
+      <div style="flex: 1; display: flex; flex-direction: column; gap: 2px; min-width: 0">
+        <span style="font-weight: 700; font-size: 18px; letter-spacing: -0.01em">Slow Tide</span>
+        <span style="font-size: 13px; color: #3F3F46">Marta Kovacs Trio</span>
+        <span style="font-size: 13px; color: #6B6A72">Night Ferry</span>
+      </div>
+      <button aria-label="Close details" style="align-self: flex-start; width: 28px; height: 28px; border: 0; border-radius: 8px; background: transparent; display: flex; align-items: center; justify-content: center"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#6B6A72" stroke-width="2" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    </div>
+    <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px">
+      <div style="display: flex; flex-direction: column; gap: 2px; padding: 8px 10px; background: #F6F5F2; border-radius: 10px"><span style="font-size: 11px; color: #6B6A72">Length</span><span style="font-weight: 600">6:03</span></div>
+      <div style="display: flex; flex-direction: column; gap: 2px; padding: 8px 10px; background: #F6F5F2; border-radius: 10px"><span style="font-size: 11px; color: #6B6A72">Format</span><span style="font-weight: 600">FLAC</span></div>
+      <div style="display: flex; flex-direction: column; gap: 2px; padding: 8px 10px; background: #F6F5F2; border-radius: 10px"><span style="font-size: 11px; color: #6B6A72">Size</span><span style="font-weight: 600">40.1 MB</span></div>
+    </div>
+    <div style="display: flex; flex-direction: column; gap: 6px">
+      <div style="display: flex; justify-content: space-between; align-items: baseline"><span style="font-size: 12px; font-weight: 600; letter-spacing: 0.06em; color: #6B6A72">TRACK 3 OF 9</span><span style="font-size: 12px; color: #6B6A72">album 47:12</span></div>
+      <div style="display: flex; gap: 3px" aria-hidden="true">
+        <sc-for list="{{segs}}" as="s" hint-placeholder-count="9"><span style="flex: {{s.w}} 1 0; height: 6px; border-radius: 3px; background: {{s.c}}"></span></sc-for>
+      </div>
+      <div style="display: flex; flex-direction: column">
+        <sc-for list="{{near}}" as="t" hint-placeholder-count="5">
+          <div style="display: flex; align-items: center; gap: 10px; height: 30px; padding: 0 8px; border-radius: 6px; background: {{t.bg}}; color: {{t.ink}}; font-weight: {{t.weight}}; font-size: 13px"><span style="width: 14px; text-align: right; color: #6B6A72; font-weight: 400">{{t.n}}</span><span style="flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{t.title}}</span><span style="color: #6B6A72; font-weight: 400">{{t.len}}</span></div>
+        </sc-for>
+      </div>
+    </div>
+    <div style="display: grid; grid-template-columns: 84px minmax(0, 1fr); row-gap: 8px; column-gap: 12px; font-size: 13px">
+      <span style="color: #6B6A72">Quality</span><span>~880 kbps, lossless</span>
+      <span style="color: #6B6A72">Modified</span><span>Feb 11, 2024, 9:42 PM</span>
+      <span style="color: #6B6A72">File</span><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; word-break: break-all">03 - Slow Tide.flac</span>
+    </div>
+    <div style="height: 1px; background: #EFEDE8"></div>
+    <div style="font-size: 12px; font-weight: 600; letter-spacing: 0.06em; color: #6B6A72">WHERE IT IS · 2 COPIES</div>
+    <div style="display: flex; align-items: center; gap: 10px">
+      <div style="width: 28px; height: 28px; flex: none; border-radius: 50%; background: #E2E8F0; display: flex; align-items: center; justify-content: center"><div style="width: 10px; height: 10px; border-radius: 50%; border: 2px solid #475569"></div></div>
+      <div style="display: flex; flex-direction: column; min-width: 0"><span style="font-weight: 600">nas-music</span><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #6B6A72; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">/Marta Kovacs Trio/Night Ferry</span></div>
+    </div>
+    <div style="display: flex; align-items: center; gap: 10px">
+      <div style="width: 28px; height: 28px; flex: none; border-radius: 50%; background: #E3EAFB; display: flex; align-items: center; justify-content: center"><div style="width: 10px; height: 10px; border-radius: 50%; border: 2px solid #1D4ED8"></div></div>
+      <div style="display: flex; flex-direction: column; min-width: 0"><span style="font-weight: 600">music-flac-2024</span><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #6B6A72; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">/Jazz/Night Ferry</span></div>
+    </div>
+    <button style="align-self: flex-start; height: 34px; padding: 0 12px; background: #FFFFFF; border: 1px solid #E7E5E0; border-radius: 10px; font-weight: 500">Copy path</button>
+  </section>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":904}}'>
+class Component extends DCLogic {
+renderVals() {
+  const disc = (name, line, pct, color, tint, open) => ({ name, line, pct, color, tint, open, bg: open ? '#FFFFFF' : 'transparent', edge: open ? '#E7E5E0' : 'transparent' });
+  const discs = [
+    disc('photo-archive-1', '101 files · 3.4 GB · 15% of BD-R 25', '15%', '#7C4DCC', '#EEE7FA', false),
+    disc('photo-archive-2', '83 files · 3.7 GB · 16% of BD-R 25', '16%', '#C2410C', '#FBE9E1', false),
+    disc('photo-archive-3', '19 files · 37 GB · 80% of BD-R DL 50', '80%', '#0F766E', '#DDEFEC', true),
+    disc('music-flac-2024', '48 files · 1.9 GB · 8% of BD-R 25', '8%', '#1D4ED8', '#E3EAFB', false)
+  ];
+  const heic = { badge: 'HEIC', badgeBg: '#EEE7FA', badgeInk: '#5B21B6', px: '4032 × 3024' };
+  const mov = { badge: 'MOV', badgeBg: '#FDE4E8', badgeInk: '#9F1239' };
+  const row = (o) => Object.assign({ bg: 'transparent', weight: 400, ink: '#18181B' }, heic, o);
+  const rows = [
+    row({ name: 'IMG_4100.HEIC', taken: 'Jul 14, 2024 15:10', size: '2.4 MB' }),
+    row({ name: 'IMG_4101.HEIC', taken: 'Jul 14, 2024 16:11', size: '3.8 MB' }),
+    row({ name: 'IMG_4102.HEIC', taken: 'Jul 14, 2024 17:13', size: '3.5 MB', bg: '#E6F2F0', weight: 600, ink: '#0F5F58' }),
+    row(Object.assign({}, mov, { name: 'IMG_4103.MOV', taken: 'Jul 14, 2024 18:15', px: '2:44 · 1080p', size: '255 MB' })),
+    row({ name: 'IMG_4104 (edited by dom…).HEIC', taken: 'Jul 14, 2024 19:16', size: '2.5 MB' }),
+    row({ name: 'IMG_4105.HEIC', taken: 'Jul 14, 2024 20:18', size: '2.6 MB' }),
+    row({ name: 'IMG_4106.HEIC', taken: 'Jul 14, 2024 21:20', size: '2.5 MB' }),
+    row({ name: 'IMG_4107.HEIC', taken: 'Jul 14, 2024 22:21', size: '2.6 MB' }),
+    row({ name: 'IMG_4108.HEIC', taken: 'Jul 14, 2024 23:23', size: '2.5 MB' }),
+    row({ name: 'IMG_4109.HEIC', taken: 'Jul 15, 2024 00:25', size: '2.4 MB' }),
+    row({ name: 'IMG_4110.HEIC', taken: 'Jul 15, 2024 01:26', size: '3.5 MB' }),
+    row({ name: 'IMG_4111.HEIC', taken: 'Jul 15, 2024 02:28', size: '4.2 MB' })
+  ];
+  const saved = [{ name: 'Sony α6400 RAW files', count: '0' }, { name: 'Tax PDFs', count: '2' }, { name: 'Videos over 1 GB', count: '19' }];
+  discs.forEach((d) => { d.bar = 'block'; d.open = false; d.bg = 'transparent'; d.edge = 'transparent'; d.line = d.line.split(' · ').slice(0, 2).join(' · '); });
+  discs.push({ name: 'nas-music', line: '4,812 files · 142 GB', pct: '0%', bar: 'none', color: '#475569', tint: '#E2E8F0', open: true, bg: '#FFFFFF', edge: '#E7E5E0' });
+  const tracks = [{"n": "1", "nn": "01", "title": "Night Ferry", "file": "01 - Night Ferry.flac", "len": "5:12", "size": "34.4 MB", "bg": "transparent", "ink": "#18181B", "weight": 400}, {"n": "2", "nn": "02", "title": "Harbor Lights", "file": "02 - Harbor Lights.flac", "len": "4:48", "size": "31.7 MB", "bg": "transparent", "ink": "#18181B", "weight": 400}, {"n": "3", "nn": "03", "title": "Slow Tide", "file": "03 - Slow Tide.flac", "len": "6:03", "size": "40.1 MB", "bg": "#E6F2F0", "ink": "#0F5F58", "weight": 600}, {"n": "4", "nn": "04", "title": "Paper Boats", "file": "04 - Paper Boats.flac", "len": "3:57", "size": "26.0 MB", "bg": "transparent", "ink": "#18181B", "weight": 400}, {"n": "5", "nn": "05", "title": "The Long Way Round", "file": "05 - The Long Way Round.flac", "len": "7:21", "size": "48.9 MB", "bg": "transparent", "ink": "#18181B", "weight": 400}, {"n": "6", "nn": "06", "title": "Salt", "file": "06 - Salt.flac", "len": "4:10", "size": "27.4 MB", "bg": "transparent", "ink": "#18181B", "weight": 400}, {"n": "7", "nn": "07", "title": "Blue Hour", "file": "07 - Blue Hour.flac", "len": "5:44", "size": "38.0 MB", "bg": "transparent", "ink": "#18181B", "weight": 400}, {"n": "8", "nn": "08", "title": "Low Bridge", "file": "08 - Low Bridge.flac", "len": "4:39", "size": "30.6 MB", "bg": "transparent", "ink": "#18181B", "weight": 400}, {"n": "9", "nn": "09", "title": "Home by Morning", "file": "09 - Home by Morning.flac", "len": "5:18", "size": "35.1 MB", "bg": "transparent", "ink": "#18181B", "weight": 400}];
+  const secs = [312, 288, 363, 237, 441, 250, 344, 279, 318];
+  const segs = secs.map((w, i) => ({ w, c: i === 2 ? '#0F766E' : '#E7E5E0' }));
+  const near = tracks.slice(0, 5);
+  return { discs, saved, tracks, segs, near };
+}
+}
+</script>
+</body>
+</html>

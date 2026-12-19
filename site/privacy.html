@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <!-- Keeps the privacy page true: the browser itself refuses anything from another site, but for our own visit counter. -->
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://stats.backup-atlas.com; connect-src 'self' https://stats.backup-atlas.com; base-uri 'none'; form-action 'none'" />
+    <title>Privacy · Backup Atlas</title>
+    <meta name="description" content="What Backup Atlas and this website store about you: your catalog stays on your own server." />
+    <meta name="theme-color" content="#FFFFFF" />
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png" />
+    <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+    <link rel="preload" href="fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="style.css" />
+    <script defer src="site.js"></script>
+    <script defer src="https://stats.backup-atlas.com/backup-atlas.js" data-website-id="a0780560-c1c9-4461-8b53-7a240bfe6100" data-domains="backup-atlas.com" data-do-not-track="true" data-before-send="cleanVisit"></script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to the content</a>
+    <header class="site-header">
+      <div class="wrap">
+        <a class="brand" href="index.html"><img src="favicon.svg" alt="" width="32" height="32" />Backup Atlas</a>
+        <nav aria-label="Main">
+          <a href="index.html#features">Features</a>
+          <a href="index.html#planning">Backup planning</a>
+          <a href="install.html" data-umami-event="install-guide" data-umami-event-where="menu">Install guide</a>
+          <a href="index.html#safety">Data safety</a>
+          <a href="index.html#faq">FAQ</a>
+          <a href="roadmap.html" data-umami-event="roadmap" data-umami-event-where="menu">Roadmap</a>
+        </nav>
+        <a class="button" href="index.html#install" data-umami-event="install-docker" data-umami-event-where="header">Install<span>&nbsp;with Docker</span></a>
+      </div>
+    </header>
+
+    <main id="main">
+      <div class="wrap page">
+        <div class="doc">
+          <h1>Privacy</h1>
+          <p class="lead">Short version: your catalog never leaves your server, and this website counts visits without cookies or anything that identifies you.</p>
+
+          <section>
+            <h2>The app</h2>
+            <ul>
+              <li>Backup Atlas runs on your own machine. The catalog (file names, sizes, dates, photo and music details, small previews) is stored in one SQLite file there and nowhere else.</li>
+              <li>Scanning happens in your browser. Only the list of files, the details and the small previews go to your server; the files themselves are never uploaded.</li>
+              <li>The app makes no calls to outside services: no analytics, no crash reporting, no update checks, no fonts loaded from the web. (The visit counting below is for this website only.)</li>
+              <li>There's no account with us. Your login is the username and password you set yourself.</li>
+            </ul>
+          </section>
+
+          <section>
+            <h2>This website</h2>
+            <p>This site counts visits with Umami, an open-source analytics tool that we run ourselves at stats.backup-atlas.com, so no analytics company sees your visit. It sets no cookies and stores nothing in your browser. For each visit it keeps the page, the site that sent you (and any <code>utm_</code> tags in the link), your country, region and city, your browser, operating system, device type and screen size, and a few actions: pressing Install with Docker, opening the install guide, the roadmap or GitHub, copying the compose file, opening an FAQ question and how far down the home page you read. Your IP address is used to work out the place and isn't stored. If your browser sends Do Not Track, nothing is counted, and the site works the same if you block the script.</p>
+          </section>
+
+          <section>
+            <h2>Downloads</h2>
+            <p>The Docker image is served by GitHub's container registry (ghcr.io), which sees the same kind of request information as any download server.</p>
+          </section>
+
+          <section>
+            <h2>Questions</h2>
+            <p>Ask on <a href="https://github.com/gergob/backup-atlas/issues" data-umami-event="github" data-umami-event-where="privacy">GitHub</a>. What you write there is public.</p>
+          </section>
+
+          <p class="next"><a href="index.html#safety">How Backup Atlas keeps your data safe <span aria-hidden="true">→</span></a></p>
+        </div>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap">
+        <p><img src="favicon.svg" alt="" width="24" height="24" /><strong>Backup Atlas</strong> · a map of your backups</p>
+        <nav aria-label="Footer">
+          <a href="install.html" data-umami-event="install-guide" data-umami-event-where="footer">Install guide</a>
+          <a href="roadmap.html" data-umami-event="roadmap" data-umami-event-where="footer">Roadmap</a>
+          <a href="privacy.html">Privacy</a>
+          <a href="index.html#built">Built with AI coding agents</a>
+          <a href="https://github.com/gergob/backup-atlas" data-umami-event="github" data-umami-event-where="footer">Source code</a>
+        </nav>
+      </div>
+    </footer>
+  </body>
+</html>

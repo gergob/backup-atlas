@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Thumbnails: Add disc option</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F6F5F2}
+a{color:#0F766E}a:hover{color:#115E59}
+button{font:inherit;cursor:pointer;color:inherit}
+input{font:inherit}
+
+</style>
+</helmet>
+<div style="width: 760px; height: 900px; overflow: hidden; display: flex; flex-direction: column; font-family: Inter, system-ui, sans-serif; color: #18181B; font-size: 14px; background: #F6F5F2">
+<div style="flex: 1; display: flex; align-items: center; justify-content: center; background: rgba(24,24,27,0.35)">
+    <div style="width: 560px; background: #FFFFFF; border: 1px solid #E7E5E0; border-radius: 16px; box-shadow: 0 24px 60px rgba(24,24,27,0.18); padding: 24px; display: flex; flex-direction: column; gap: 18px">
+      <div>
+        <h2 style="margin: 0; font-size: 18px; font-weight: 700">Add disc</h2>
+        <p style="margin: 4px 0 0; color: #6B6A72">Scanned 2,167 files in "summer-2024". Only details and small previews go to the catalog.</p>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 6px">
+        <label for="dn" style="font-weight: 500; font-size: 13px">Name</label>
+        <input id="dn" value="photo-archive-4" style="height: 38px; padding: 0 12px; border: 1px solid #E7E5E0; border-radius: 10px">
+      </div>
+      <div style="border: 1px solid #E7E5E0; border-radius: 12px; padding: 14px 16px; display: flex; flex-direction: column; gap: 12px">
+        <label style="display: flex; gap: 12px; align-items: flex-start">
+          <input type="checkbox" checked style="width: 18px; height: 18px; margin: 1px 0 0; accent-color: #0F766E">
+          <span style="flex: 1"><span style="display: block; font-weight: 600">Save photo previews</span><span style="display: block; font-size: 13px; color: #6B6A72">Small 320 px pictures, so you can see photos without the disc. Uses the preview stored inside the photo when there is one, otherwise reads the whole photo.</span></span>
+        </label>
+        <label style="display: flex; gap: 12px; align-items: flex-start">
+          <input type="checkbox" checked style="width: 18px; height: 18px; margin: 1px 0 0; accent-color: #0F766E">
+          <span style="flex: 1"><span style="display: block; font-weight: 600">Include a frame from each video</span><span style="display: block; font-size: 13px; color: #6B6A72">Taken one second in.</span></span>
+        </label>
+        <label style="display: flex; gap: 12px; align-items: flex-start">
+          <input type="checkbox" checked style="width: 18px; height: 18px; margin: 1px 0 0; accent-color: #0F766E">
+          <span style="flex: 1"><span style="display: block; font-weight: 600">Also photos inside ZIP archives</span><span style="display: block; font-size: 13px; color: #6B6A72">Slower: each photo is unpacked in the browser.</span></span>
+        </label>
+        <div style="display: flex; justify-content: space-between; font-size: 13px; background: #F6F5F2; border-radius: 8px; padding: 8px 12px"><span>1,204 photos, 38 videos</span><span style="color: #6B6A72">about 18 MB in the catalog</span></div>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 8px">
+        <div style="display: flex; justify-content: space-between; font-size: 13px"><span style="font-weight: 500">Making previews… 412 of 1,242</span><span style="color: #6B6A72">about 2 min left</span></div>
+        <div style="height: 6px; border-radius: 3px; background: #ECEAE5"><div style="width: 33%; height: 6px; border-radius: 3px; background: #0F766E"></div></div>
+        <div style="display: flex; gap: 6px"><div style="width: 56px"><svg viewBox="0 0 100 75" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Photo thumbnail" style="width: 56px; height: 42px; display: block; border-radius: 6px; background: #BFDCEB"><circle cx="35" cy="36" r="7" fill="#F5C97A"></circle><path d="M0 57 Q25 43 50 57 T100 51 V75 H0z" fill="#7FA88C"></path><path d="M0 59 Q30 49 60 61 T100 55 V75 H0z" fill="#5C7F68"></path></svg></div><div style="width: 56px"><svg viewBox="0 0 100 75" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Photo thumbnail" style="width: 56px; height: 42px; display: block; border-radius: 6px; background: #F3D3B5"><circle cx="56" cy="19" r="7" fill="#F08A5D"></circle><path d="M0 53 Q25 39 50 53 T100 47 V75 H0z" fill="#B5755A"></path><path d="M0 70 Q30 60 60 72 T100 66 V75 H0z" fill="#7D4F3E"></path></svg></div><div style="width: 56px"><svg viewBox="0 0 100 75" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Photo thumbnail" style="width: 56px; height: 42px; display: block; border-radius: 6px; background: #CFE3F0"><circle cx="53" cy="31" r="7" fill="#FFFFFF"></circle><path d="M0 49 Q25 35 50 49 T100 43 V75 H0z" fill="#9CB9C9"></path><path d="M0 66 Q30 56 60 68 T100 62 V75 H0z" fill="#6C8C9E"></path></svg></div><div style="width: 56px"><svg viewBox="0 0 100 75" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Photo thumbnail" style="width: 56px; height: 42px; display: block; border-radius: 6px; background: #D8E7D2"><circle cx="65" cy="30" r="7" fill="#F7E1A1"></circle><path d="M0 58 Q25 44 50 58 T100 52 V75 H0z" fill="#8CB07E"></path><path d="M0 60 Q30 50 60 62 T100 56 V75 H0z" fill="#5D7F52"></path></svg></div><div style="width: 56px"><svg viewBox="0 0 100 75" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Photo thumbnail" style="width: 56px; height: 42px; display: block; border-radius: 6px; background: #E9D6E9"><circle cx="20" cy="33" r="7" fill="#F7B9A0"></circle><path d="M0 43 Q25 29 50 43 T100 37 V75 H0z" fill="#A88BB5"></path><path d="M0 67 Q30 57 60 69 T100 63 V75 H0z" fill="#735C82"></path></svg></div><div style="width: 56px"><svg viewBox="0 0 100 75" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Photo thumbnail" style="width: 56px; height: 42px; display: block; border-radius: 6px; background: #C7D8E6"><circle cx="60" cy="31" r="7" fill="#F2E6C2"></circle><path d="M0 53 Q25 39 50 53 T100 47 V75 H0z" fill="#D9C29B"></path><path d="M0 58 Q30 48 60 60 T100 54 V75 H0z" fill="#A88E63"></path></svg></div></div>
+      </div>
+      <div style="display: flex; justify-content: flex-end; gap: 8px">
+        <button style="height: 36px; padding: 0 14px; border: 1px solid #E7E5E0; border-radius: 10px; background: #FFFFFF; color: #18181B; font-weight: 500; display: flex; align-items: center; gap: 8px; white-space: nowrap; height: 40px">Skip previews</button>
+        <button style="height: 36px; padding: 0 14px; border: 1px solid #E7E5E0; border-radius: 10px; background: #FFFFFF; color: #18181B; font-weight: 500; display: flex; align-items: center; gap: 8px; white-space: nowrap; height: 40px">Cancel</button>
+        <button disabled style="height: 40px; padding: 0 16px; border: 0; border-radius: 10px; background: #0F766E; opacity: 0.5; color: #FFFFFF; font-weight: 600">Save disc</button>
+      </div>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":760,"height":900}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {};
+  }
+}
+</script>
+</body>
+</html>

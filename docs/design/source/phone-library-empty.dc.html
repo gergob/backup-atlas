@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Empty library on a phone</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F6F5F2}
+a{color:#0F766E;text-decoration:none}a:hover{color:#115E59}
+button,input,textarea{font:inherit}button{cursor:pointer}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; display: flex; flex-direction: column; overflow: hidden; position: relative; font-family: Inter, system-ui, sans-serif; color: #18181B; font-size: 15px; background: #F6F5F2">
+  <header style="height: 56px; flex: none; display: flex; align-items: center; gap: 10px; padding: 0 16px; background: #FFFFFF; border-bottom: 1px solid #E7E5E0">
+    <svg width="30" height="30" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="15" fill="#0F766E"></rect><path d="M32 20C26 16 18 15 10 16V47C18 46 26 47 32 51Z" fill="#FFFFFF"></path><path d="M32 20C38 16 46 15 54 16V47C46 46 38 47 32 51Z" fill="#FFFFFF" fill-opacity="0.85"></path><path d="M32 20V51" stroke="#0F766E" stroke-width="1.4" stroke-opacity="0.5"></path><circle cx="21" cy="32" r="7.5" fill="none" stroke="#0F766E" stroke-width="1.6"></circle><circle cx="21" cy="32" r="2" fill="#0F766E"></circle><circle cx="43" cy="32" r="8" fill="#FDE68A" stroke="#D9A400" stroke-width="1.2"></circle><circle cx="43" cy="32" r="4.5" fill="none" stroke="#D9A400" stroke-width="1.2"></circle><circle cx="43" cy="32" r="2" fill="#0F766E"></circle></svg><span style="font-size: 17px; font-weight: 700; letter-spacing: -0.01em">Backup Atlas</span>
+  </header>
+  <main style="flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 12px; padding: 24px 28px">
+    <svg width="88" height="88" viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="16" fill="#DDF0EC"></circle><circle cx="17" cy="17" r="11" fill="none" stroke="#0F766E" stroke-opacity="0.35" stroke-width="0.8"></circle><circle cx="17" cy="17" r="4" fill="#FFFFFF" stroke="#0F766E" stroke-width="1.2"></circle></svg>
+    <h1 style="margin: 8px 0 0; font-size: 22px; font-weight: 700; letter-spacing: -0.02em">No discs yet</h1>
+    <p style="margin: 0; line-height: 1.5; color: #52515A">Add your first disc from a computer with the disc in the drive. If you have a catalog backup, you can import it here.</p>
+    <a href="Import.dc.html" style="height: 48px; border: 0; border-radius: 10px; background: #0F766E; color: #FFFFFF; font-weight: 600; display: flex; align-items: center; justify-content: center; gap: 8px; align-self: stretch; margin-top: 12px">Import a catalog</a>
+  </main>
+  <nav aria-label="Main" style="height: 64px; flex: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); background: #FFFFFF; border-top: 1px solid #E7E5E0">
+    <a href="Main.dc.html" aria-current="page" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; color: #0F766E; font-size: 11px; font-weight: 600"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><circle cx="12" cy="12" r="2.5"></circle></svg><span>Library</span></a>
+    <a href="SearchStart.dc.html" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; color: #5F5E66; font-size: 11px; font-weight: 500"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg><span>Search</span></a>
+    <a href="More.dc.html" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; color: #5F5E66; font-size: 11px; font-weight: 500"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg><span>More</span></a>
+  </nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {};
+  }
+}
+</script>
+</body>
+</html>
